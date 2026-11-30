@@ -6,19 +6,32 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-/* ─────────────────────────────────────────────
-   DESIGN TOKENS — Deep Navy & Electric Blue
-───────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────
+   DESIGN TOKENS — Midnight Navy + Electric Blue + Cyan
+───────────────────────────────────────────────────────────── */
 :root {
-  --bg-primary: #050b16;
-  --bg-surface: #0b1324;
-  --bg-elevated: #0f192e;
-  --border-subtle: rgba(148, 163, 184, 0.14);
-  --border-accent: rgba(56, 189, 248, 0.32);
-  --accent: #38bdf8;
-  --accent-strong: #0ea5e9;
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
+  --bg-primary: #0B1120;
+  --bg-secondary: #111C30;
+  --bg-card: #17243A;
+  --bg-card-hover: #1E304B;
+  --bg-footer: #080D1A;
+
+  --primary: #3B82F6;
+  --primary-hover: #2563EB;
+  --secondary: #22D3EE;
+  --accent: #38BDF8;
+  --subheading: #93C5FD;
+  --secondary-btn-text: #60A5FA;
+
+  --heading: #F8FAFC;
+  --text-primary: #E2E8F0;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --border: #263750;
+  --success: #22C55E;
+
+  --button-text: #FFFFFF;
 }
 
 *,
@@ -48,7 +61,7 @@ body {
 
 /* Accessible focus outlines */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--secondary);
   outline-offset: 2px;
 }
 
@@ -59,13 +72,14 @@ body {
   left: 1rem;
   z-index: 100;
   padding: 0.6rem 1rem;
-  background: var(--accent-strong);
-  color: #050b16;
+  background: var(--primary);
+  color: var(--button-text);
   font-weight: 600;
   font-size: 0.875rem;
   border-radius: 0.5rem;
   transition: top 0.15s ease;
 }
+
 .skip-link:focus {
   top: 1rem;
 }
@@ -73,25 +87,29 @@ body {
 /* Subtle custom scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(56, 189, 248, 0.3) var(--bg-primary);
+  scrollbar-color: rgba(59, 130, 246, 0.4) var(--bg-primary);
 }
+
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--bg-primary);
 }
+
 ::-webkit-scrollbar-thumb {
-  background: rgba(56, 189, 248, 0.28);
+  background: rgba(59, 130, 246, 0.35);
   border-radius: 3px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.5);
+  background: var(--primary);
 }
 
 ::selection {
-  background: rgba(56, 189, 248, 0.28);
-  color: #ffffff;
+  background: rgba(59, 130, 246, 0.32);
+  color: var(--heading);
 }
 
 .font-display {
@@ -101,38 +119,102 @@ body {
 /* Subtle architectural grid background */
 .subtle-grid {
   background-image:
-    linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+    linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
-/* Clean dark surface cards */
+/* Section Alternating Backgrounds */
+.section-primary {
+  background-color: var(--bg-primary);
+  border-top: 1px solid rgba(38, 55, 80, 0.65);
+}
+
+.section-secondary {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid rgba(38, 55, 80, 0.65);
+}
+
+/* Cards & Elevated Surfaces (subtle borders & shadows, no heavy glassmorphism) */
 .surface-card {
-  background: rgba(11, 19, 36, 0.85);
-  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
   border-radius: 16px;
-  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 4px 20px rgba(2, 6, 23, 0.3);
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .surface-card:hover {
-  border-color: rgba(56, 189, 248, 0.3);
+  background-color: var(--bg-card-hover);
+  border-color: rgba(59, 130, 246, 0.55);
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.45);
 }
 
-.surface-elevated {
-  background: rgba(15, 25, 46, 0.9);
-  border: 1px solid var(--border-subtle);
+/* Non-hover variant for modals or static summary panels */
+.surface-panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 12px 36px rgba(2, 6, 23, 0.55);
+}
+
+/* Nested surface inside cards */
+.surface-inner {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
   border-radius: 12px;
+}
+
+/* Interactive Buttons */
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--button-text);
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  box-shadow: 0 6px 18px rgba(59, 130, 246, 0.28);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.36);
+}
+
+.btn-secondary {
+  background-color: rgba(11, 17, 32, 0.65);
+  color: var(--secondary-btn-text);
+  border: 1px solid var(--primary);
+  border-radius: 0.75rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-card);
+  border-color: var(--secondary);
+  color: var(--heading);
+}
+
+/* Links & Typography Helpers */
+.accent-link {
+  color: var(--accent);
+  transition: color 0.18s ease;
+}
+
+.accent-link:hover {
+  color: var(--secondary);
 }
 
 /* Section typography & rhythm */
 .section-padding {
   padding: 4.5rem 1rem;
 }
+
 @media (min-width: 640px) {
   .section-padding {
     padding: 5.5rem 1.5rem;
   }
 }
+
 @media (min-width: 1024px) {
   .section-padding {
     padding: 6.5rem 2rem;
@@ -142,13 +224,20 @@ body {
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--accent);
+  color: var(--secondary);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 600;
 }
 
 .accent-text {
+  color: var(--secondary);
+}
+
+/* Icon Badge Container */
+.icon-box {
+  background-color: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.3);
   color: var(--accent);
 }
 
@@ -162,9 +251,9 @@ body {
   font-size: 0.75rem;
   font-family: var(--font-mono);
   font-weight: 500;
-  border: 1px solid rgba(56, 189, 248, 0.2);
-  background: rgba(56, 189, 248, 0.07);
-  color: #bae6fd;
+  border: 1px solid var(--border);
+  background-color: rgba(59, 130, 246, 0.12);
+  color: var(--text-primary);
   white-space: nowrap;
 }
 
@@ -174,7 +263,7 @@ body {
   top: 0;
   left: 0;
   height: 2px;
-  background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
   z-index: 60;
   transition: width 0.08s linear;
 }
@@ -184,6 +273,7 @@ body {
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {

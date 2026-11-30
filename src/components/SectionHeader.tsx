@@ -26,7 +26,7 @@ export default function SectionHeader({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.4, delay: 0.05 }}
-        className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight"
+        className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[var(--heading)] tracking-tight"
       >
         {title}
       </motion.h2>
@@ -36,7 +36,7 @@ export default function SectionHeader({
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: 0.1 }}
-          className="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed"
+          className="text-[var(--text-secondary)] text-sm sm:text-base mt-3 leading-relaxed"
         >
           {subtitle}
         </motion.p>

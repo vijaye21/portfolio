@@ -46,33 +46,37 @@ function ProjectModal({
         exit={{ opacity: 0, scale: 0.96, y: 12 }}
         transition={{ duration: 0.2 }}
         onClick={(e) => e.stopPropagation()}
-        className="surface-card max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border-sky-400/30 shadow-2xl"
+        className="surface-panel max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8"
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-slate-800">
+        <div className="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-[var(--border)]">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-2">
               <span
-                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-mono border ${project.isLearning
-                  ? 'bg-amber-500/10 border-amber-400/30 text-amber-300'
-                  : 'bg-emerald-500/10 border-emerald-400/30 text-emerald-300'
-                  }`}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-mono border ${
+                  project.isLearning
+                    ? 'bg-[#3B82F6]/15 border-[#3B82F6]/40 text-[var(--subheading)]'
+                    : 'bg-[#22C55E]/12 border-[#22C55E]/35 text-[#4ADE80]'
+                }`}
               >
                 {project.isLearning ? <BookOpen size={11} /> : <CheckCircle2 size={11} />}
                 {project.status}
               </span>
-              <span className="text-xs font-mono text-sky-400">{project.category}</span>
+              <span className="text-xs font-mono text-[var(--secondary)]">{project.category}</span>
             </div>
 
-            <h3 id="project-modal-title" className="font-display font-bold text-white text-xl sm:text-2xl">
+            <h3
+              id="project-modal-title"
+              className="font-display font-bold text-[var(--heading)] text-xl sm:text-2xl"
+            >
               {project.title} — {project.subtitle}
             </h3>
-            <p className="text-xs font-mono text-slate-400 mt-1">Role: {project.role}</p>
+            <p className="text-xs font-mono text-[var(--text-muted)] mt-1">Role: {project.role}</p>
           </div>
 
           <button
             onClick={onClose}
-            className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-2 rounded-lg text-[var(--text-muted)] hover:text-[var(--heading)] hover:bg-[var(--bg-card-hover)] transition-colors cursor-pointer"
             aria-label="Close project details"
           >
             <X size={18} />
@@ -82,20 +86,23 @@ function ProjectModal({
         {/* Body */}
         <div className="space-y-5 text-sm">
           <div>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+            <h4 className="text-xs font-mono uppercase tracking-wider text-[var(--subheading)] mb-1.5">
               Project Overview
             </h4>
-            <p className="text-slate-300 leading-relaxed">{project.description}</p>
+            <p className="text-[var(--text-secondary)] leading-relaxed">{project.description}</p>
           </div>
 
           <div>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
+            <h4 className="text-xs font-mono uppercase tracking-wider text-[var(--subheading)] mb-2">
               Key Testing Activities
             </h4>
             <ul className="space-y-2">
               {project.activities.map((activity) => (
-                <li key={activity} className="flex items-start gap-2.5 text-slate-300 leading-relaxed">
-                  <CheckCircle2 size={15} className="text-sky-400 flex-shrink-0 mt-0.5" />
+                <li
+                  key={activity}
+                  className="flex items-start gap-2.5 text-[var(--text-secondary)] leading-relaxed"
+                >
+                  <CheckCircle2 size={15} className="text-[var(--secondary)] flex-shrink-0 mt-0.5" />
                   <span>{activity}</span>
                 </li>
               ))}
@@ -103,29 +110,34 @@ function ProjectModal({
           </div>
 
           {/* QA Scope & Report Preview Box */}
-          <div className="p-4 rounded-xl bg-[#050B16] border border-slate-800">
+          <div className="surface-inner p-4">
             <div className="flex items-center justify-between gap-2 mb-2.5">
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-sky-300 font-semibold">
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--accent)] font-semibold">
                 <FileCheck2 size={14} />
                 {project.reportPreview.scopeLabel}
               </span>
-              <span className="text-[11px] font-mono text-slate-500">QA Artifact Preview</span>
+              <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                QA Artifact Preview
+              </span>
             </div>
             <ul className="space-y-1.5 mb-3">
               {project.reportPreview.checklist.map((item) => (
-                <li key={item} className="text-xs text-slate-300 flex items-center gap-2 font-mono">
-                  <span className="text-sky-400">›</span>
+                <li
+                  key={item}
+                  className="text-xs text-[var(--text-primary)] flex items-center gap-2 font-mono"
+                >
+                  <span className="text-[var(--secondary)]">›</span>
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
-            <p className="text-[11px] text-slate-400 border-t border-slate-800/80 pt-2">
+            <p className="text-[11px] text-[var(--text-muted)] border-t border-[var(--border)] pt-2">
               {project.reportPreview.artifactNote}
             </p>
           </div>
 
           <div>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
+            <h4 className="text-xs font-mono uppercase tracking-wider text-[var(--subheading)] mb-2">
               Technologies &amp; Methods
             </h4>
             <div className="flex flex-wrap gap-2">
@@ -143,7 +155,7 @@ function ProjectModal({
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-500/15 border border-sky-400/35 text-sky-300 hover:bg-sky-500/25 text-xs font-mono transition-colors"
+                className="btn-secondary inline-flex items-center gap-2 px-4 py-2 text-xs font-mono"
               >
                 <span>View GitHub Repository</span>
                 <ExternalLink size={13} />
@@ -169,7 +181,11 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="section-padding border-t border-slate-900/80 bg-[#040914]"
+      className="section-padding section-primary"
+      style={{
+        background:
+          'radial-gradient(ellipse 70% 45% at 75% 15%, rgba(59, 130, 246, 0.07) 0%, transparent 65%), var(--bg-primary)',
+      }}
     >
       <div className="max-w-6xl mx-auto">
         <SectionHeader
@@ -198,10 +214,11 @@ export default function Projects() {
             <button
               key={tab.id}
               onClick={() => setFilter(tab.id)}
-              className={`px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-colors cursor-pointer border ${filter === tab.id
-                ? 'bg-sky-500/15 text-sky-300 border-sky-400/40'
-                : 'bg-[#0B1324] text-slate-400 border-slate-800 hover:text-white hover:border-slate-700'
-                }`}
+              className={`px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-colors cursor-pointer border ${
+                filter === tab.id
+                  ? 'bg-[var(--primary)] text-[var(--button-text)] border-[var(--primary)] shadow-sm shadow-blue-500/25'
+                  : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] border-[var(--border)] hover:text-[var(--secondary)] hover:border-[var(--primary)]'
+              }`}
             >
               {tab.label}
             </button>
@@ -223,39 +240,47 @@ export default function Projects() {
                 {/* Top Status & Category */}
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <span
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono border ${project.isLearning
-                      ? 'bg-amber-500/10 border-amber-400/30 text-amber-300'
-                      : 'bg-emerald-500/10 border-emerald-400/30 text-emerald-300'
-                      }`}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono border ${
+                      project.isLearning
+                        ? 'bg-[#3B82F6]/15 border-[#3B82F6]/40 text-[var(--subheading)]'
+                        : 'bg-[#22C55E]/12 border-[#22C55E]/35 text-[#4ADE80]'
+                    }`}
                   >
                     {project.isLearning ? <BookOpen size={11} /> : <CheckCircle2 size={11} />}
                     {project.isLearning ? 'Learning · In Progress' : 'Internship Project'}
                   </span>
 
-                  <span className="text-[11px] font-mono text-slate-400">{project.role}</span>
+                  <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                    {project.role}
+                  </span>
                 </div>
 
                 {/* Title */}
-                <h3 className="font-display font-bold text-white text-lg leading-snug">
+                <h3 className="font-display font-bold text-[var(--heading)] text-lg leading-snug">
                   {project.title}
                 </h3>
-                <p className="text-sky-400 text-xs font-mono mt-0.5 mb-3">{project.subtitle}</p>
+                <p className="text-[var(--subheading)] text-xs font-mono mt-0.5 mb-3">
+                  {project.subtitle}
+                </p>
 
                 {/* Description */}
-                <p className="text-slate-300 text-sm leading-relaxed mb-4">
+                <p className="text-[var(--text-secondary)] text-sm leading-relaxed mb-4">
                   {project.description}
                 </p>
 
                 {/* Compact QA Preview */}
-                <div className="p-3 rounded-xl bg-[#050B16]/90 border border-slate-800/80 mb-4">
-                  <div className="flex items-center gap-1.5 text-[11px] font-mono text-sky-300 mb-1.5">
+                <div className="surface-inner p-3 mb-4">
+                  <div className="flex items-center gap-1.5 text-[11px] font-mono text-[var(--accent)] mb-1.5">
                     <ClipboardList size={12} />
                     <span>{project.reportPreview.scopeLabel}</span>
                   </div>
                   <ul className="space-y-1">
                     {project.activities.slice(0, 2).map((act) => (
-                      <li key={act} className="text-xs text-slate-400 leading-snug flex items-start gap-1.5">
-                        <span className="text-sky-400 mt-0.5">•</span>
+                      <li
+                        key={act}
+                        className="text-xs text-[var(--text-muted)] leading-snug flex items-start gap-1.5"
+                      >
+                        <span className="text-[var(--secondary)] mt-0.5">•</span>
                         <span className="line-clamp-2">{act}</span>
                       </li>
                     ))}
@@ -269,7 +294,7 @@ export default function Projects() {
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#050B16] border border-slate-800 text-slate-300"
+                      className="text-[11px] font-mono px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border)] text-[var(--text-primary)]"
                     >
                       {tech}
                     </span>
@@ -277,10 +302,10 @@ export default function Projects() {
                 </div>
 
                 {/* Actions */}
-                <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-3">
+                <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-3">
                   <button
                     onClick={() => setSelected(project)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold accent-link cursor-pointer"
                   >
                     <span>Inspect QA Scope</span>
                     <ArrowUpRight size={14} />
@@ -291,13 +316,13 @@ export default function Projects() {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-mono text-slate-400 hover:text-white transition-colors"
+                      className="inline-flex items-center gap-1 text-xs font-mono accent-link"
                     >
                       <span>Repo</span>
                       <ExternalLink size={12} />
                     </a>
                   ) : (
-                    <span className="text-[11px] font-mono text-slate-500">
+                    <span className="text-[11px] font-mono text-[var(--text-muted)]">
                       {project.isLearning ? 'In Development' : 'Internal App'}
                     </span>
                   )}

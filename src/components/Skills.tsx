@@ -56,7 +56,11 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="section-padding border-t border-slate-900/80 bg-[#040914]"
+      className="section-padding section-primary"
+      style={{
+        background:
+          'radial-gradient(ellipse 70% 45% at 25% 15%, rgba(59, 130, 246, 0.06) 0%, transparent 65%), var(--bg-primary)',
+      }}
     >
       <div className="max-w-6xl mx-auto">
         <SectionHeader
@@ -80,8 +84,8 @@ export default function Skills() {
                   onClick={() => setFilter(tab)}
                   className={`px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-colors cursor-pointer border ${
                     active
-                      ? 'bg-sky-500/15 text-sky-300 border-sky-400/40'
-                      : 'bg-[#0B1324] text-slate-400 border-slate-800 hover:text-white hover:border-slate-700'
+                      ? 'bg-[var(--primary)] text-[var(--button-text)] border-[var(--primary)] shadow-sm shadow-blue-500/25'
+                      : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] border-[var(--border)] hover:text-[var(--secondary)] hover:border-[var(--primary)]'
                   }`}
                 >
                   {tab === 'All' ? 'All Skills (9 Categories)' : tab}
@@ -92,13 +96,13 @@ export default function Skills() {
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             {/* Proficiency Legend */}
-            <div className="flex items-center gap-4 text-xs font-mono text-slate-400">
+            <div className="flex items-center gap-4 text-xs font-mono text-[var(--text-secondary)]">
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 size={13} className="text-emerald-400" />
+                <CheckCircle2 size={13} className="text-[var(--success)]" />
                 Hands-On
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <BookOpen size={13} className="text-amber-400" />
+                <BookOpen size={13} className="text-[var(--secondary)]" />
                 Currently Learning
               </span>
             </div>
@@ -107,7 +111,7 @@ export default function Skills() {
             <div className="relative w-full sm:w-60">
               <Search
                 size={14}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
                 aria-hidden="true"
               />
               <input
@@ -116,7 +120,7 @@ export default function Skills() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Filter skills (e.g. JMeter)..."
                 aria-label="Filter technical skills"
-                className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#0B1324] border border-slate-800 text-xs font-mono text-white placeholder-slate-500 focus:border-sky-400/60 outline-none"
+                className="w-full pl-9 pr-3 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border)] text-xs font-mono text-[var(--heading)] placeholder-[var(--text-muted)] focus:border-[var(--secondary)] outline-none transition-colors"
               />
             </div>
           </div>
@@ -148,18 +152,18 @@ export default function Skills() {
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-400/20 flex items-center justify-center text-sky-400 flex-shrink-0">
+                        <div className="w-10 h-10 rounded-xl icon-box flex items-center justify-center flex-shrink-0">
                           <Icon size={19} />
                         </div>
                         <div>
-                          <h3 className="font-display font-bold text-white text-base">
+                          <h3 className="font-display font-bold text-[var(--heading)] text-base">
                             {group.category}
                           </h3>
                           <span
                             className={`text-[11px] font-mono ${
                               groupBadge === 'Currently Learning'
-                                ? 'text-amber-300'
-                                : 'text-emerald-300'
+                                ? 'text-[var(--subheading)]'
+                                : 'text-[#4ADE80]'
                             }`}
                           >
                             {groupBadge}
@@ -168,13 +172,13 @@ export default function Skills() {
                       </div>
                     </div>
 
-                    <p className="text-xs text-slate-400 leading-relaxed mb-4">
+                    <p className="text-xs text-[var(--text-muted)] leading-relaxed mb-4">
                       {group.summary}
                     </p>
                   </div>
 
                   {/* Skill Badges */}
-                  <div className="flex flex-wrap gap-2 pt-3 border-t border-slate-800/70">
+                  <div className="flex flex-wrap gap-2 pt-3 border-t border-[var(--border)]">
                     {group.items.map((item) => {
                       const isHandsOn = item.level === 'Hands-On';
                       return (
@@ -183,14 +187,14 @@ export default function Skills() {
                           title={`${item.name} — ${item.level}`}
                           className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono border ${
                             isHandsOn
-                              ? 'bg-sky-500/10 border-sky-400/30 text-sky-200'
-                              : 'bg-amber-500/10 border-amber-400/25 text-amber-200'
+                              ? 'bg-[#3B82F6]/15 border-[#3B82F6]/40 text-[var(--text-primary)]'
+                              : 'bg-[var(--bg-secondary)] border-[var(--border)] text-[var(--subheading)]'
                           }`}
                         >
                           {isHandsOn ? (
-                            <CheckCircle2 size={12} className="text-emerald-400 flex-shrink-0" />
+                            <CheckCircle2 size={12} className="text-[var(--success)] flex-shrink-0" />
                           ) : (
-                            <BookOpen size={12} className="text-amber-400 flex-shrink-0" />
+                            <BookOpen size={12} className="text-[var(--secondary)] flex-shrink-0" />
                           )}
                           <span>{item.name}</span>
                         </span>
@@ -203,7 +207,7 @@ export default function Skills() {
           </div>
         ) : (
           <div className="surface-card p-10 text-center">
-            <p className="text-slate-400 text-sm font-mono mb-3">
+            <p className="text-[var(--text-muted)] text-sm font-mono mb-3">
               No skills matched &ldquo;{query}&rdquo; under the {filter} filter.
             </p>
             <button
@@ -211,7 +215,7 @@ export default function Skills() {
                 setFilter('All');
                 setQuery('');
               }}
-              className="text-xs font-mono text-sky-400 hover:underline cursor-pointer"
+              className="text-xs font-mono accent-link hover:underline cursor-pointer"
             >
               Reset filters
             </button>

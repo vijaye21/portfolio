@@ -32,7 +32,7 @@ const highlights = [
 
 export default function About() {
   return (
-    <section id="about" className="section-padding border-t border-slate-900/80">
+    <section id="about" className="section-padding section-secondary">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           label="// about me"
@@ -54,12 +54,12 @@ export default function About() {
             className="lg:col-span-7 surface-card p-6 sm:p-8 space-y-4"
           >
             {personalInfo.aboutParagraphs.map((para, index) => (
-              <p key={index} className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <p key={index} className="text-[var(--text-secondary)] text-sm sm:text-base leading-relaxed">
                 {para}
               </p>
             ))}
 
-            <div className="pt-4 border-t border-slate-800/80 flex flex-wrap gap-2">
+            <div className="pt-4 border-t border-[var(--border)] flex flex-wrap gap-2">
               {[
                 'Manual & Exploratory Testing',
                 'Web & Mobile QA',
@@ -87,12 +87,12 @@ export default function About() {
                   transition={{ duration: 0.35, delay: i * 0.05 }}
                   className="surface-card p-5"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-sky-500/10 border border-sky-400/20 flex items-center justify-center text-sky-400 mb-3">
+                  <div className="w-9 h-9 rounded-lg icon-box flex items-center justify-center mb-3">
                     <Icon size={18} />
                   </div>
-                  <div className="font-display font-bold text-xl text-white">{value}</div>
-                  <div className="text-sm font-semibold text-slate-200 mt-0.5">{label}</div>
-                  <div className="text-xs text-slate-400 mt-1">{detail}</div>
+                  <div className="font-display font-bold text-xl text-[var(--heading)]">{value}</div>
+                  <div className="text-sm font-semibold text-[var(--text-primary)] mt-0.5">{label}</div>
+                  <div className="text-xs text-[var(--text-muted)] mt-1">{detail}</div>
                 </motion.div>
               ))}
             </div>
@@ -102,18 +102,18 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.35, delay: 0.2 }}
-              className="surface-card p-5 border-emerald-500/25"
+              className="surface-card p-5 border-[#22C55E]/35"
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)]">
                   Availability
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-300">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#4ADE80]">
+                  <span className="w-2 h-2 rounded-full bg-[var(--success)]" />
                   {personalInfo.availabilityStatus}
                 </span>
               </div>
-              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
+              <p className="text-[var(--text-secondary)] text-xs sm:text-sm leading-relaxed mb-4">
                 {personalInfo.availabilityNote}
               </p>
               <a
@@ -122,7 +122,7 @@ export default function About() {
                   e.preventDefault();
                   document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="w-full h-10 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full h-10 text-xs font-semibold btn-secondary flex items-center justify-center gap-1.5"
               >
                 <span>Get in Touch</span>
                 <ArrowUpRight size={14} />

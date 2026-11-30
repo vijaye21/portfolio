@@ -67,11 +67,10 @@ export default function Navbar({ onResumeClick }: { onResumeClick: () => void })
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? 'bg-[#050B16]/90 backdrop-blur-xl border-b border-slate-800/80 shadow-lg shadow-black/30'
-            : 'bg-transparent'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${scrolled
+            ? 'bg-[#0B1120]/90 backdrop-blur-md border-b border-[var(--border)] shadow-lg shadow-black/30'
+            : 'bg-[#0B1120]/60 backdrop-blur-sm border-b border-transparent'
+          }`}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           {/* Brand Logo */}
@@ -84,14 +83,14 @@ export default function Navbar({ onResumeClick }: { onResumeClick: () => void })
             className="flex items-center gap-2.5 flex-shrink-0 group"
             aria-label="Vijay E — Back to top"
           >
-            <div className="w-9 h-9 rounded-xl bg-[#0B1324] border border-sky-400/35 flex items-center justify-center font-display font-extrabold text-sky-400 text-base group-hover:border-sky-400 transition-colors">
+            <div className="w-9 h-9 rounded-xl bg-[var(--bg-card)] border border-[var(--border)] group-hover:border-[var(--secondary)] flex items-center justify-center font-display font-extrabold text-[var(--primary)] group-hover:text-[var(--secondary)] text-base transition-colors">
               V
             </div>
             <div className="flex flex-col">
-              <span className="font-display font-bold text-white text-base leading-none">
-                Vijay E<span className="text-sky-400">.</span>
+              <span className="font-display font-bold text-[var(--heading)] text-base leading-none">
+                Vijay E<span className="text-[var(--secondary)]">.</span>
               </span>
-              <span className="text-[10px] font-mono text-slate-400 mt-0.5 hidden sm:block">
+              <span className="text-[10px] font-mono text-[var(--text-muted)] mt-0.5 hidden sm:block">
                 AI QA &amp; Automation
               </span>
             </div>
@@ -99,7 +98,7 @@ export default function Navbar({ onResumeClick }: { onResumeClick: () => void })
 
           {/* Desktop Navigation */}
           <nav
-            className="hidden lg:flex items-center gap-1 px-2 py-1 rounded-xl bg-[#0B1324]/75 border border-slate-800/90"
+            className="hidden lg:flex items-center gap-1 px-2 py-1 rounded-xl bg-[var(--bg-secondary)]/85 border border-[var(--border)]"
             aria-label="Primary navigation"
           >
             {NAV.map(({ label, href }) => {
@@ -112,11 +111,10 @@ export default function Navbar({ onResumeClick }: { onResumeClick: () => void })
                     e.preventDefault();
                     navigateTo(href);
                   }}
-                  className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${
-                    isActive
-                      ? 'bg-sky-500/15 text-sky-300 border border-sky-400/30'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800/60 border border-transparent'
-                  }`}
+                  className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-colors whitespace-nowrap border ${isActive
+                      ? 'bg-[#3B82F6]/15 text-[#60A5FA] border-[#3B82F6]/45 font-semibold'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--secondary)] hover:bg-[var(--bg-card)] border-transparent'
+                    }`}
                 >
                   {label}
                 </a>
@@ -128,7 +126,7 @@ export default function Navbar({ onResumeClick }: { onResumeClick: () => void })
           <div className="flex items-center gap-2.5 flex-shrink-0">
             <button
               onClick={onResumeClick}
-              className="hidden sm:inline-flex h-9 px-4 rounded-lg text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-[#050B16] transition-colors items-center gap-1.5 cursor-pointer"
+              className="hidden sm:inline-flex h-9 px-4 text-xs font-semibold btn-primary items-center gap-1.5 cursor-pointer"
               aria-label="Download or preview resume"
             >
               <Download size={14} />
@@ -137,7 +135,7 @@ export default function Navbar({ onResumeClick }: { onResumeClick: () => void })
 
             <button
               onClick={() => setOpen(!open)}
-              className="lg:hidden w-10 h-10 rounded-lg bg-[#0B1324] border border-slate-800 flex items-center justify-center text-slate-300 hover:text-white hover:border-sky-400/40 transition-colors cursor-pointer"
+              className="lg:hidden w-10 h-10 rounded-lg bg-[var(--bg-card)] border border-[var(--border)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--secondary)] hover:border-[var(--primary)] transition-colors cursor-pointer"
               aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={open}
             >
@@ -164,19 +162,19 @@ export default function Navbar({ onResumeClick }: { onResumeClick: () => void })
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 32, stiffness: 320 }}
-              className="fixed top-0 right-0 bottom-0 w-[min(84vw,320px)] z-50 lg:hidden flex flex-col bg-[#050B16] border-l border-slate-800 shadow-2xl"
+              className="fixed top-0 right-0 bottom-0 w-[min(84vw,320px)] z-50 lg:hidden flex flex-col bg-[var(--bg-primary)] border-l border-[var(--border)] shadow-2xl"
               role="dialog"
               aria-modal="true"
               aria-label="Mobile navigation menu"
             >
-              <div className="flex items-center justify-between px-5 h-16 border-b border-slate-800">
-                <span className="font-display font-bold text-white text-base">
+              <div className="flex items-center justify-between px-5 h-16 border-b border-[var(--border)]">
+                <span className="font-display font-bold text-[var(--heading)] text-base">
                   {personalInfo.name}
-                  <span className="text-sky-400">.</span>
+                  <span className="text-[var(--secondary)]">.</span>
                 </span>
                 <button
                   onClick={() => setOpen(false)}
-                  className="w-9 h-9 rounded-lg bg-[#0B1324] border border-slate-800 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer"
+                  className="w-9 h-9 rounded-lg bg-[var(--bg-card)] border border-[var(--border)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--secondary)] cursor-pointer transition-colors"
                   aria-label="Close menu"
                 >
                   <X size={18} />
@@ -194,11 +192,10 @@ export default function Navbar({ onResumeClick }: { onResumeClick: () => void })
                         e.preventDefault();
                         navigateTo(href);
                       }}
-                      className={`block px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
-                        isActive
-                          ? 'bg-sky-500/15 text-sky-300 border border-sky-400/30'
-                          : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
-                      }`}
+                      className={`block px-4 py-3 rounded-xl text-sm font-medium transition-colors border ${isActive
+                          ? 'bg-[#3B82F6]/15 text-[#60A5FA] border-[#3B82F6]/45 font-semibold'
+                          : 'text-[var(--text-secondary)] hover:text-[var(--secondary)] hover:bg-[var(--bg-card)] border-transparent'
+                        }`}
                     >
                       {label}
                     </a>
@@ -206,13 +203,13 @@ export default function Navbar({ onResumeClick }: { onResumeClick: () => void })
                 })}
               </nav>
 
-              <div className="p-5 border-t border-slate-800">
+              <div className="p-5 border-t border-[var(--border)]">
                 <button
                   onClick={() => {
                     setOpen(false);
                     onResumeClick();
                   }}
-                  className="w-full h-11 rounded-xl text-sm font-semibold bg-sky-500 hover:bg-sky-400 text-[#050B16] flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                  className="w-full h-11 text-sm font-semibold btn-primary flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Download size={15} />
                   <span>Download Resume</span>

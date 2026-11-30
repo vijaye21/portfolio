@@ -5,7 +5,7 @@ import SectionHeader from './SectionHeader';
 
 export default function Education() {
   return (
-    <section id="education" className="section-padding border-t border-slate-900/80">
+    <section id="education" className="section-padding section-secondary">
       <div className="max-w-5xl mx-auto">
         <SectionHeader
           label="// education"
@@ -27,25 +27,25 @@ export default function Education() {
               className="surface-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-400/20 flex items-center justify-center text-sky-400 flex-shrink-0 mt-0.5">
+                <div className="w-10 h-10 rounded-xl icon-box flex items-center justify-center flex-shrink-0 mt-0.5">
                   <GraduationCap size={19} />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-white text-base sm:text-lg leading-snug">
+                  <h3 className="font-display font-bold text-[var(--heading)] text-base sm:text-lg leading-snug">
                     {edu.degree}
                   </h3>
-                  <p className="text-sky-400 text-sm font-medium mt-0.5">{edu.institution}</p>
+                  <p className="text-[var(--subheading)] text-sm font-medium mt-0.5">
+                    {edu.institution}
+                  </p>
                 </div>
               </div>
 
               <div className="flex flex-wrap sm:flex-col sm:items-end gap-2 text-xs font-mono">
-                <span className="inline-flex items-center gap-1.5 text-slate-400">
-                  <Calendar size={12} className="text-sky-400" />
+                <span className="inline-flex items-center gap-1.5 text-[var(--text-muted)]">
+                  <Calendar size={12} className="text-[var(--accent)]" />
                   {edu.period}
                 </span>
-                <span className="px-2.5 py-0.5 rounded bg-sky-500/10 border border-sky-400/25 text-sky-300">
-                  {edu.grade}
-                </span>
+                <span className="tech-badge text-xs">{edu.grade}</span>
               </div>
             </motion.article>
           ))}

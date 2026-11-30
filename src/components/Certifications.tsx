@@ -7,7 +7,11 @@ export default function Certifications() {
   return (
     <section
       id="certifications"
-      className="section-padding border-t border-slate-900/80 bg-[#040914]"
+      className="section-padding section-primary"
+      style={{
+        background:
+          'radial-gradient(ellipse 65% 40% at 50% 0%, rgba(56, 189, 248, 0.05) 0%, transparent 65%), var(--bg-primary)',
+      }}
     >
       <div className="max-w-6xl mx-auto">
         <SectionHeader
@@ -22,8 +26,8 @@ export default function Certifications() {
 
         {/* Completed Certifications */}
         <div className="mb-10">
-          <h3 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2">
-            <Award size={14} className="text-sky-400" />
+          <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--subheading)] mb-4 flex items-center gap-2">
+            <Award size={14} className="text-[var(--secondary)]" />
             Completed Certifications
           </h3>
 
@@ -38,21 +42,25 @@ export default function Certifications() {
                 className="surface-card p-5 sm:p-6 flex flex-col justify-between"
               >
                 <div className="flex items-start gap-4 mb-4">
-                  <div className="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-400/20 flex items-center justify-center text-sky-400 flex-shrink-0">
+                  <div className="w-11 h-11 rounded-xl icon-box flex items-center justify-center flex-shrink-0">
                     <Award size={20} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h4 className="font-display font-bold text-white text-base leading-snug">
+                    <h4 className="font-display font-bold text-[var(--heading)] text-base leading-snug">
                       {cert.title}
                     </h4>
-                    <p className="text-sky-400 text-sm font-medium mt-0.5">{cert.issuer}</p>
-                    <p className="text-xs text-slate-400 mt-0.5">Platform: {cert.platform}</p>
+                    <p className="text-[var(--subheading)] text-sm font-medium mt-0.5">
+                      {cert.issuer}
+                    </p>
+                    <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                      Platform: {cert.platform}
+                    </p>
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-                  <span className="inline-flex items-center gap-1.5 text-slate-400">
-                    <Calendar size={12} className="text-sky-400" />
+                <div className="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                  <span className="inline-flex items-center gap-1.5 text-[var(--text-muted)]">
+                    <Calendar size={12} className="text-[var(--accent)]" />
                     {cert.completionDate ? cert.completionDate : 'Completed'}
                   </span>
 
@@ -61,13 +69,13 @@ export default function Certifications() {
                       href={cert.credentialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300 hover:underline"
+                      className="inline-flex items-center gap-1 accent-link hover:underline"
                     >
                       <span>Verify Credential</span>
                       <ExternalLink size={12} />
                     </a>
                   ) : (
-                    <span className="text-emerald-400/90">Certificate Earned</span>
+                    <span className="text-[#4ADE80]">Certificate Earned</span>
                   )}
                 </div>
               </motion.article>
@@ -77,8 +85,8 @@ export default function Certifications() {
 
         {/* Ongoing Technical Learning */}
         <div>
-          <h3 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2">
-            <BookOpen size={14} className="text-amber-400" />
+          <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--subheading)] mb-4 flex items-center gap-2">
+            <BookOpen size={14} className="text-[var(--secondary)]" />
             Active Technical Learning
           </h3>
 
@@ -90,16 +98,20 @@ export default function Certifications() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="surface-card p-5 border-amber-500/20"
+                className="surface-card p-5"
               >
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-[11px] font-mono text-amber-300 bg-amber-500/10 border border-amber-400/25 px-2 py-0.5 rounded">
+                  <span className="text-[11px] font-mono text-[var(--subheading)] bg-[#3B82F6]/15 border border-[#3B82F6]/35 px-2 py-0.5 rounded">
                     In Progress
                   </span>
                 </div>
-                <h4 className="font-display font-bold text-white text-base mb-1">{track.topic}</h4>
-                <p className="text-xs font-mono text-sky-400 mb-2">{track.tools}</p>
-                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{track.focus}</p>
+                <h4 className="font-display font-bold text-[var(--heading)] text-base mb-1">
+                  {track.topic}
+                </h4>
+                <p className="text-xs font-mono text-[var(--accent)] mb-2">{track.tools}</p>
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                  {track.focus}
+                </p>
               </motion.div>
             ))}
           </div>

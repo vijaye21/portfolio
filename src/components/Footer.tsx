@@ -16,20 +16,20 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-900 bg-[#030712]">
+    <footer className="border-t border-[var(--border)] bg-[var(--bg-footer)]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-slate-800/80">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-[var(--border)]">
           <div>
             <div className="flex items-center gap-2.5 mb-2">
-              <div className="w-8 h-8 rounded-lg bg-[#0B1324] border border-sky-400/30 flex items-center justify-center font-display font-bold text-sky-400 text-sm">
+              <div className="w-8 h-8 rounded-lg bg-[var(--bg-card)] border border-[var(--border)] flex items-center justify-center font-display font-bold text-[var(--primary)] text-sm">
                 V
               </div>
-              <span className="font-display font-bold text-white text-base">
+              <span className="font-display font-bold text-[var(--heading)] text-base">
                 {personalInfo.name}
-                <span className="text-sky-400">.</span>
+                <span className="text-[var(--secondary)]">.</span>
               </span>
             </div>
-            <p className="text-slate-400 text-xs sm:text-sm max-w-md">
+            <p className="text-[var(--text-muted)] text-xs sm:text-sm max-w-md">
               {personalInfo.roleTitle} · {personalInfo.shortLocation}
             </p>
           </div>
@@ -43,7 +43,7 @@ export default function Footer() {
                   e.preventDefault();
                   document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="text-slate-400 hover:text-sky-400 text-xs sm:text-sm transition-colors"
+                className="text-[var(--text-secondary)] hover:text-[var(--secondary)] text-xs sm:text-sm transition-colors"
               >
                 {label}
               </a>
@@ -56,7 +56,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="w-9 h-9 rounded-lg bg-[#0B1324] border border-slate-800 hover:border-sky-400/40 flex items-center justify-center text-slate-400 hover:text-sky-400 transition-colors"
+              className="w-9 h-9 rounded-lg bg-[var(--bg-card)] border border-[var(--border)] hover:bg-[var(--bg-card-hover)] hover:border-[var(--secondary)] flex items-center justify-center text-[var(--accent)] hover:text-[var(--secondary)] transition-colors"
             >
               <GithubIcon size={16} />
             </a>
@@ -65,21 +65,21 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="w-9 h-9 rounded-lg bg-[#0B1324] border border-slate-800 hover:border-sky-400/40 flex items-center justify-center text-slate-400 hover:text-sky-400 transition-colors"
+              className="w-9 h-9 rounded-lg bg-[var(--bg-card)] border border-[var(--border)] hover:bg-[var(--bg-card-hover)] hover:border-[var(--secondary)] flex items-center justify-center text-[var(--accent)] hover:text-[var(--secondary)] transition-colors"
             >
               <LinkedinIcon size={16} />
             </a>
             <a
               href={`mailto:${personalInfo.email}`}
               aria-label="Email"
-              className="w-9 h-9 rounded-lg bg-[#0B1324] border border-slate-800 hover:border-sky-400/40 flex items-center justify-center text-slate-400 hover:text-sky-400 transition-colors"
+              className="w-9 h-9 rounded-lg bg-[var(--bg-card)] border border-[var(--border)] hover:bg-[var(--bg-card-hover)] hover:border-[var(--secondary)] flex items-center justify-center text-[var(--accent)] hover:text-[var(--secondary)] transition-colors"
             >
               <Mail size={16} />
             </a>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
           <p>
             © {currentYear} {personalInfo.name}. All rights reserved.
           </p>

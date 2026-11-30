@@ -23,7 +23,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen min-h-[100dvh] bg-[#050b16] text-slate-100 overflow-x-hidden selection:bg-sky-500/30 selection:text-white">
+    <div className="min-h-screen min-h-[100dvh] bg-[var(--bg-primary)] text-[var(--text-primary)] overflow-x-hidden selection:bg-[#3B82F6]/30 selection:text-white">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>

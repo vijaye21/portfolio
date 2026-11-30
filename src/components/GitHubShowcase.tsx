@@ -106,7 +106,7 @@ export default function GitHubShowcase() {
   }, []);
 
   return (
-    <section id="github" className="section-padding border-t border-slate-900/80">
+    <section id="github" className="section-padding section-secondary">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           label="// github showcase"
@@ -127,14 +127,14 @@ export default function GitHubShowcase() {
           className="surface-card p-6 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-400 flex-shrink-0">
+            <div className="w-12 h-12 rounded-xl icon-box flex items-center justify-center flex-shrink-0">
               <GithubIcon size={22} />
             </div>
             <div>
-              <h3 className="font-display font-bold text-white text-lg">
+              <h3 className="font-display font-bold text-[var(--heading)] text-lg">
                 @{personalInfo.githubUsername}
               </h3>
-              <p className="text-xs sm:text-sm text-slate-400">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
                 {publicRepoCount !== null
                   ? `${publicRepoCount} public repositories on GitHub`
                   : 'Public QA practice, web projects & portfolio source code'}
@@ -146,7 +146,7 @@ export default function GitHubShowcase() {
             href={personalInfo.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="h-10 px-5 rounded-xl bg-sky-500 hover:bg-sky-400 text-[#050B16] text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors flex-shrink-0"
+            className="h-10 px-5 btn-primary text-xs font-semibold inline-flex items-center justify-center gap-2 flex-shrink-0"
           >
             <GithubIcon size={15} />
             <span>Visit GitHub Profile</span>
@@ -171,36 +171,36 @@ export default function GitHubShowcase() {
               <div>
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2 min-w-0">
-                    <FolderGit2 size={16} className="text-sky-400 flex-shrink-0" />
-                    <h4 className="font-display font-bold text-white text-sm sm:text-base truncate group-hover:text-sky-300 transition-colors">
+                    <FolderGit2 size={16} className="text-[var(--accent)] flex-shrink-0" />
+                    <h4 className="font-display font-bold text-[var(--heading)] text-sm sm:text-base truncate group-hover:text-[var(--secondary)] transition-colors">
                       {repo.name}
                     </h4>
                   </div>
                   <ExternalLink
                     size={14}
-                    className="text-slate-500 group-hover:text-sky-400 flex-shrink-0 transition-colors"
+                    className="text-[var(--accent)] group-hover:text-[var(--secondary)] flex-shrink-0 transition-colors"
                   />
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed mb-4">
                   {repo.description}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+              <div className="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap gap-1.5">
                   {repo.topics.slice(0, 3).map((topic) => (
                     <span
                       key={topic}
-                      className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#050B16] border border-slate-800 text-slate-300"
+                      className="text-[11px] font-mono px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border)] text-[var(--text-primary)]"
                     >
                       {topic}
                     </span>
                   ))}
                 </div>
                 {repo.language && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-mono text-sky-300">
-                    <Code2 size={12} />
+                  <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--subheading)]">
+                    <Code2 size={12} className="text-[var(--secondary)]" />
                     {repo.language}
                   </span>
                 )}
@@ -211,17 +211,17 @@ export default function GitHubShowcase() {
 
         {/* Live Public GitHub Activity (shown only when returned by GitHub API) */}
         {recentEvents.length > 0 && (
-          <div className="surface-card p-5">
+          <div className="surface-panel p-5">
             <div className="flex items-center justify-between gap-2 mb-3">
-              <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                <GitCommitHorizontal size={15} className="text-sky-400" />
+              <h4 className="text-xs font-mono uppercase tracking-wider text-[var(--subheading)] flex items-center gap-2">
+                <GitCommitHorizontal size={15} className="text-[var(--secondary)]" />
                 Recent Public GitHub Activity
               </h4>
               <a
                 href={personalInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-mono text-sky-400 hover:underline"
+                className="text-xs font-mono accent-link hover:underline"
               >
                 Full history on GitHub →
               </a>
@@ -230,13 +230,13 @@ export default function GitHubShowcase() {
               {recentEvents.map((ev) => (
                 <li
                   key={ev.id}
-                  className="px-3 py-2 rounded-lg bg-[#050B16] border border-slate-800/80 text-xs font-mono flex items-center justify-between gap-3"
+                  className="surface-inner px-3 py-2 text-xs font-mono flex items-center justify-between gap-3"
                 >
-                  <span className="text-slate-300 truncate">
-                    <span className="text-sky-400">{ev.type.replace('Event', '')}</span> ·{' '}
-                    {ev.repo?.name}
+                  <span className="text-[var(--text-primary)] truncate">
+                    <span className="text-[var(--secondary)]">{ev.type.replace('Event', '')}</span>{' '}
+                    · {ev.repo?.name}
                   </span>
-                  <span className="text-slate-500 flex-shrink-0">
+                  <span className="text-[var(--text-muted)] flex-shrink-0">
                     {new Date(ev.created_at).toLocaleDateString()}
                   </span>
                 </li>

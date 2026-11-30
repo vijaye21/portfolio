@@ -22,7 +22,7 @@ export default function BackToTop() {
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           id="back-to-top"
           aria-label="Back to top"
-          className="fixed bottom-6 right-5 z-40 w-11 h-11 rounded-xl bg-[#0B1324] border border-sky-400/35 flex items-center justify-center text-sky-400 hover:bg-sky-500/15 hover:border-sky-400 transition-colors shadow-lg shadow-black/50 cursor-pointer"
+          className="fixed bottom-6 right-5 z-40 w-11 h-11 rounded-xl bg-[var(--bg-card)] border border-[var(--primary)] flex items-center justify-center text-[var(--secondary-btn-text)] hover:bg-[var(--bg-card-hover)] hover:border-[var(--secondary)] hover:text-[var(--secondary)] transition-colors shadow-lg shadow-black/45 cursor-pointer"
         >
           <ArrowUp size={17} />
         </motion.button>
