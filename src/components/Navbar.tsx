@@ -1,31 +1,29 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Download, ShieldCheck } from 'lucide-react';
+import { Menu, X, Download } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 const NAV = [
   { label: 'About', href: '#about' },
-  { label: 'AI & CI/CD', href: '#ai-cicd' },
   { label: 'Skills', href: '#skills' },
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Workflow', href: '#workflow' },
+  { label: 'GitHub', href: '#github' },
   { label: 'Certifications', href: '#certifications' },
   { label: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar({ onOpenInspector }: { onOpenInspector?: () => void }) {
+export default function Navbar({ onResumeClick }: { onResumeClick: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('about');
+  const [active, setActive] = useState('hero');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 25);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Section tracking with accurate rootMargin
   useEffect(() => {
     const obs = new IntersectionObserver(
       (entries) => {
@@ -33,16 +31,17 @@ export default function Navbar({ onOpenInspector }: { onOpenInspector?: () => vo
           if (e.isIntersecting) setActive(e.target.id);
         });
       },
-      { rootMargin: '-20% 0px -60% 0px' }
+      { rootMargin: '-25% 0px -60% 0px' }
     );
-    NAV.forEach(({ href }) => {
-      const el = document.querySelector(href);
+
+    const targets = ['hero', ...NAV.map((n) => n.href.slice(1))];
+    targets.forEach((id) => {
+      const el = document.getElementById(id);
       if (el) obs.observe(el);
     });
     return () => obs.disconnect();
   }, []);
 
-  // Close mobile menu on resize to desktop
   useEffect(() => {
     const onResize = () => {
       if (window.innerWidth >= 1024) setOpen(false);
@@ -51,7 +50,6 @@ export default function Navbar({ onOpenInspector }: { onOpenInspector?: () => vo
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
     return () => {
@@ -59,100 +57,87 @@ export default function Navbar({ onOpenInspector }: { onOpenInspector?: () => vo
     };
   }, [open]);
 
-  const go = (href: string) => {
+  const navigateTo = (href: string) => {
     setOpen(false);
     setTimeout(() => {
       document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-    }, 50);
+    }, 40);
   };
 
   return (
     <>
-      <motion.header
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.45, ease: 'easeOut' }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      <header
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           scrolled
-            ? 'bg-[#030712]/92 backdrop-blur-xl border-b border-sky-400/10 shadow-lg shadow-black/40'
+            ? 'bg-[#050B16]/90 backdrop-blur-xl border-b border-slate-800/80 shadow-lg shadow-black/30'
             : 'bg-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          {/* Logo */}
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="flex items-center gap-2.5 flex-shrink-0 cursor-pointer group"
-            aria-label="Back to top"
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+          {/* Brand Logo */}
+          <a
+            href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="flex items-center gap-2.5 flex-shrink-0 group"
+            aria-label="Vijay E — Back to top"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 via-cyan-400 to-emerald-400 flex items-center justify-center font-outfit font-black text-white text-base shadow-md shadow-sky-500/25 group-hover:scale-105 transition-transform">
+            <div className="w-9 h-9 rounded-xl bg-[#0B1324] border border-sky-400/35 flex items-center justify-center font-display font-extrabold text-sky-400 text-base group-hover:border-sky-400 transition-colors">
               V
             </div>
-            <span className="font-outfit font-bold text-white text-lg tracking-tight">
-              Vijay<span className="text-sky-400">.</span>
-            </span>
-          </button>
+            <div className="flex flex-col">
+              <span className="font-display font-bold text-white text-base leading-none">
+                Vijay E<span className="text-sky-400">.</span>
+              </span>
+              <span className="text-[10px] font-mono text-slate-400 mt-0.5 hidden sm:block">
+                AI QA &amp; Automation
+              </span>
+            </div>
+          </a>
 
-          {/* Desktop Navigation Links */}
+          {/* Desktop Navigation */}
           <nav
-            className="hidden lg:flex items-center gap-1 xl:gap-2.5 px-3 py-1.5 rounded-2xl glass-sm border-white/5"
-            aria-label="Main navigation"
+            className="hidden lg:flex items-center gap-1 px-2 py-1 rounded-xl bg-[#0B1324]/75 border border-slate-800/90"
+            aria-label="Primary navigation"
           >
             {NAV.map(({ label, href }) => {
               const isActive = active === href.slice(1);
               return (
-                <button
+                <a
                   key={href}
-                  onClick={() => go(href)}
-                  className={`relative px-3 py-1.5 text-xs xl:text-sm font-medium rounded-xl whitespace-nowrap transition-all duration-200 cursor-pointer select-none ${
+                  href={href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo(href);
+                  }}
+                  className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${
                     isActive
-                      ? 'text-sky-300 font-semibold'
-                      : 'text-slate-400 hover:text-white hover:bg-white/5'
+                      ? 'bg-sky-500/15 text-sky-300 border border-sky-400/30'
+                      : 'text-slate-300 hover:text-white hover:bg-slate-800/60 border border-transparent'
                   }`}
                 >
                   {label}
-                  {isActive && (
-                    <motion.div
-                      layoutId="nav-pill"
-                      className="absolute inset-0 bg-sky-400/15 rounded-xl border border-sky-400/30 shadow-sm shadow-sky-400/20"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      style={{ zIndex: -1 }}
-                    />
-                  )}
-                </button>
+                </a>
               );
             })}
           </nav>
 
-          {/* Right Action Buttons */}
+          {/* Actions */}
           <div className="flex items-center gap-2.5 flex-shrink-0">
-            {/* QA Audit Button */}
-            {onOpenInspector && (
-              <button
-                onClick={onOpenInspector}
-                className="h-9 px-3 sm:px-3.5 rounded-full text-xs font-mono font-semibold border border-emerald-500/40 text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 hover:border-emerald-400/60 transition-all flex items-center gap-1.5 cursor-pointer shadow-sm shadow-emerald-500/10"
-                title="Run live QA diagnostics on this browser"
-              >
-                <ShieldCheck size={14} className="text-emerald-400 flex-shrink-0" />
-                <span className="hidden sm:inline">QA Audit</span>
-              </button>
-            )}
-
-            {/* Resume Button */}
-            <a
-              href={personalInfo.resumeUrl}
-              download
-              className="hidden sm:inline-flex h-9 px-3.5 sm:px-4 rounded-full text-xs font-semibold bg-gradient-to-r from-sky-500 to-cyan-500 text-white shadow-md shadow-sky-500/20 hover:shadow-sky-500/35 hover:-translate-y-0.5 transition-all items-center gap-1.5 cursor-pointer whitespace-nowrap"
-              aria-label="Download Resume"
+            <button
+              onClick={onResumeClick}
+              className="hidden sm:inline-flex h-9 px-4 rounded-lg text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-[#050B16] transition-colors items-center gap-1.5 cursor-pointer"
+              aria-label="Download or preview resume"
             >
-              <Download size={14} className="flex-shrink-0" />
+              <Download size={14} />
               <span>Resume</span>
-            </a>
+            </button>
 
-            {/* Mobile Hamburger Toggle */}
             <button
               onClick={() => setOpen(!open)}
-              className="lg:hidden w-10 h-10 rounded-xl glass-card border-white/10 flex items-center justify-center text-slate-300 hover:text-white hover:border-sky-400/40 transition-all cursor-pointer"
+              className="lg:hidden w-10 h-10 rounded-lg bg-[#0B1324] border border-slate-800 flex items-center justify-center text-slate-300 hover:text-white hover:border-sky-400/40 transition-colors cursor-pointer"
               aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={open}
             >
@@ -160,93 +145,78 @@ export default function Navbar({ onOpenInspector }: { onOpenInspector?: () => vo
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {open && (
           <>
-            {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.18 }}
               className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 lg:hidden"
               onClick={() => setOpen(false)}
             />
-
-            {/* Drawer Panel */}
             <motion.div
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-              className="fixed top-0 right-0 bottom-0 w-[min(85vw,340px)] z-50 lg:hidden flex flex-col bg-[#030712] border-l border-sky-400/20 shadow-2xl"
+              transition={{ type: 'spring', damping: 32, stiffness: 320 }}
+              className="fixed top-0 right-0 bottom-0 w-[min(84vw,320px)] z-50 lg:hidden flex flex-col bg-[#050B16] border-l border-slate-800 shadow-2xl"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile navigation menu"
             >
-              {/* Drawer Header */}
-              <div className="flex items-center justify-between px-6 h-16 border-b border-white/10">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-emerald-400 flex items-center justify-center font-outfit font-black text-white text-sm">
-                    V
-                  </div>
-                  <span className="font-outfit font-bold text-white text-base">
-                    Vijay<span className="text-sky-400">.</span>
-                  </span>
-                </div>
+              <div className="flex items-center justify-between px-5 h-16 border-b border-slate-800">
+                <span className="font-display font-bold text-white text-base">
+                  {personalInfo.name}
+                  <span className="text-sky-400">.</span>
+                </span>
                 <button
                   onClick={() => setOpen(false)}
-                  className="w-9 h-9 rounded-lg glass-card flex items-center justify-center text-slate-400 hover:text-white"
+                  className="w-9 h-9 rounded-lg bg-[#0B1324] border border-slate-800 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer"
                   aria-label="Close menu"
                 >
                   <X size={18} />
                 </button>
               </div>
 
-              {/* Drawer Links */}
-              <nav className="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
+              <nav className="flex-1 px-4 py-5 space-y-1 overflow-y-auto" aria-label="Mobile navigation">
                 {NAV.map(({ label, href }) => {
                   const isActive = active === href.slice(1);
                   return (
-                    <button
+                    <a
                       key={href}
-                      onClick={() => go(href)}
-                      className={`w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-all flex items-center justify-between cursor-pointer ${
+                      href={href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateTo(href);
+                      }}
+                      className={`block px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                         isActive
-                          ? 'bg-sky-400/15 text-sky-300 font-semibold border border-sky-400/30'
-                          : 'text-slate-300 hover:text-white hover:bg-white/5'
+                          ? 'bg-sky-500/15 text-sky-300 border border-sky-400/30'
+                          : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                       }`}
                     >
-                      <span>{label}</span>
-                      {isActive && <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />}
-                    </button>
+                      {label}
+                    </a>
                   );
                 })}
-
-                {/* Mobile QA Audit Trigger */}
-                {onOpenInspector && (
-                  <button
-                    onClick={() => {
-                      setOpen(false);
-                      onOpenInspector();
-                    }}
-                    className="w-full text-left px-4 py-3 rounded-xl text-sm font-mono font-semibold text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-all flex items-center gap-2 mt-4 cursor-pointer"
-                  >
-                    <ShieldCheck size={16} className="text-emerald-400" />
-                    <span>Run QA Environment Audit</span>
-                  </button>
-                )}
               </nav>
 
-              {/* Drawer Footer with Resume Button */}
-              <div className="p-5 border-t border-white/10 bg-[#030712]/50">
-                <a
-                  href={personalInfo.resumeUrl}
-                  download
-                  className="w-full h-11 rounded-full text-xs font-semibold bg-gradient-to-r from-sky-500 to-cyan-500 text-white shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2"
+              <div className="p-5 border-t border-slate-800">
+                <button
+                  onClick={() => {
+                    setOpen(false);
+                    onResumeClick();
+                  }}
+                  className="w-full h-11 rounded-xl text-sm font-semibold bg-sky-500 hover:bg-sky-400 text-[#050B16] flex items-center justify-center gap-2 cursor-pointer transition-colors"
                 >
-                  <Download size={14} /> Download Resume
-                </a>
+                  <Download size={15} />
+                  <span>Download Resume</span>
+                </button>
               </div>
             </motion.div>
           </>

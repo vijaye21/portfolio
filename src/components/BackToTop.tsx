@@ -6,8 +6,8 @@ export default function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setVisible(window.scrollY > 400);
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setVisible(window.scrollY > 450);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -15,16 +15,16 @@ export default function BackToTop() {
     <AnimatePresence>
       {visible && (
         <motion.button
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.8 }}
-          transition={{ duration: 0.2 }}
+          exit={{ opacity: 0, scale: 0.85 }}
+          transition={{ duration: 0.18 }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           id="back-to-top"
           aria-label="Back to top"
-          className="fixed bottom-6 right-4 sm:right-6 z-40 w-11 h-11 rounded-full glass-card border-sky-400/30 flex items-center justify-center hover:bg-sky-400/20 hover:border-sky-400/60 transition-all group shadow-lg shadow-black/50 cursor-pointer"
+          className="fixed bottom-6 right-5 z-40 w-11 h-11 rounded-xl bg-[#0B1324] border border-sky-400/35 flex items-center justify-center text-sky-400 hover:bg-sky-500/15 hover:border-sky-400 transition-colors shadow-lg shadow-black/50 cursor-pointer"
         >
-          <ArrowUp size={16} className="text-sky-400 group-hover:text-sky-300 transition-colors" />
+          <ArrowUp size={17} />
         </motion.button>
       )}
     </AnimatePresence>

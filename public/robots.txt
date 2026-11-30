@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vijaye21.github.io/portfolio/sitemap.xml

@@ -1,345 +1,622 @@
 // ============================================================
 // PORTFOLIO DATA — Content for Vijay E Portfolio
+// Synced with public/Vijay_E_QA_Resume.pdf
 // ============================================================
 
+export type SkillLevel = 'Hands-On' | 'Currently Learning';
+
+export interface SkillItem {
+  name: string;
+  level: SkillLevel;
+}
+
+export interface SkillCategory {
+  id: string;
+  category: string;
+  summary: string;
+  items: SkillItem[];
+}
+
+export interface ExperienceItem {
+  role: string;
+  company: string;
+  period: string;
+  duration: string;
+  location: string;
+  summary: string;
+  responsibilities: string[];
+  tools: string[];
+}
+
+export interface ProjectItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  role: string;
+  status: 'Internship Project' | 'Learning Project (In Progress)';
+  isLearning: boolean;
+  description: string;
+  technologies: string[];
+  activities: string[];
+  reportPreview: {
+    scopeLabel: string;
+    checklist: string[];
+    artifactNote: string;
+  };
+  githubUrl?: string;
+}
+
+export interface GitHubRepoItem {
+  name: string;
+  description: string;
+  language: string | null;
+  htmlUrl: string;
+  topics: string[];
+  updatedAt?: string;
+}
+
+export interface CertificationItem {
+  title: string;
+  issuer: string;
+  platform: string;
+  completionDate: string; // e.g., "May 2025" — leave empty if not yet added
+  credentialUrl: string;  // e.g., "https://coursera.org/verify/..."
+}
+
+export interface EducationItem {
+  degree: string;
+  institution: string;
+  period: string;
+  grade: string;
+  level: 'undergraduate' | 'hsc' | 'sslc';
+}
+
 export const personalInfo = {
-  name: "Vijay E",
-  title: "QA Engineer | Software Tester",
-  tagline: "I test beyond the happy path to help build reliable, secure, and user-friendly software.",
-  about: "I am a QA professional with six months of internship experience testing web and mobile applications. My experience includes manual testing, functional and regression testing, UI validation, API testing, performance testing, cross-browser compatibility testing, and advanced AI application testing with Promptfoo and Ragas. I build and maintain automated CI/CD test workflows using GitHub Actions, containerized test runners with Docker, and scalable deployments with Kubernetes to help deliver reliable, resilient software.",
-  location: "Tiruppur, Tamil Nadu, India",
-  email: "vijayceg28@gmail.com",
-  linkedin: "https://www.linkedin.com/in/vijay-e-/",
-  github: "https://github.com/vijay-tech-colab",
-  resumeUrl: "./Vijay_E_QA_Resume.pdf", // Place resume PDF in /public folder
+  name: 'Vijay E',
+  roleTitle: 'AI QA Engineer | QA Automation Engineer',
+  targetRoles: ['AI QA Engineer', 'QA Automation Engineer', 'Software Test Engineer'],
+  tagline: 'Ensuring Software Quality Through Intelligent Testing and Automation.',
+  heroIntro:
+    'QA Engineer with hands-on experience in manual testing, API testing, performance testing, compatibility testing and AI application testing. Passionate about building reliable software through automation, intelligent evaluation and continuous quality improvement.',
+  aboutParagraphs: [
+    'I am a Computer Science Engineering graduate (B.E.) and QA Engineer with 6 months of paid QA internship experience at Home Ideas Technologies Private Limited. During my internship, I tested real-world web and mobile applications—including HIT Furnish, Vigoe AI, HIT Chronicle, HIT Learn, and HIT Pro—focusing on functional accuracy, compatibility, and release readiness.',
+    'My hands-on experience spans designing positive, negative, and boundary-value test cases, managing defects in Agile/Scrum teams, cross-browser and cross-device testing using BrowserStack and LambdaTest, REST API testing with Postman and Newman, and performance testing & monitoring using Apache JMeter, k6, Grafana, and Prometheus.',
+    'Alongside core QA, I have practical exposure to AI chatbot and agent testing (including Promptfoo and RAGAS evaluation) and am actively building deeper expertise in Python with Selenium, Appium, Maestro, DeepEval, Burp Suite, Docker, and GitHub Actions.',
+  ],
+  location: 'Coimbatore, Tamil Nadu, India',
+  shortLocation: 'Coimbatore, India',
+  phone: '+91 9361949931',
+  email: 'evijay045@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/vijaye045/',
+  github: 'https://github.com/vijaye21',
+  githubUsername: 'vijaye21',
+  portfolioUrl: 'https://vijaye21.github.io/portfolio/',
+  resumeUrl: './Vijay_E_QA_Resume.pdf',
+  profilePhoto: './profile.jpg',
+  availabilityStatus: 'Open to Opportunities',
+  availabilityNote:
+    'Seeking full-time entry-level or junior roles as an AI QA Engineer, QA Automation Engineer, or Software Test Engineer.',
 };
 
-export const skills = [
+export const skillCategories: SkillCategory[] = [
   {
-    category: "Manual Testing",
-    icon: "🔍",
-    color: "#0ea5e9",
+    id: 'manual-testing',
+    category: 'Manual Testing',
+    summary: 'Functional, regression, smoke, sanity, exploratory, and cross-browser/device QA (BrowserStack, LambdaTest, Jira).',
     items: [
-      "Functional Testing",
-      "Smoke & Sanity Testing",
-      "Regression Testing",
-      "Exploratory Testing",
-      "UI & Field Validation",
-      "Negative & Boundary-Value Testing",
-      "End-to-End Workflow Testing",
+      { name: 'Functional Testing', level: 'Hands-On' },
+      { name: 'Regression Testing', level: 'Hands-On' },
+      { name: 'Smoke Testing', level: 'Hands-On' },
+      { name: 'Sanity Testing', level: 'Hands-On' },
+      { name: 'Compatibility Testing', level: 'Hands-On' },
     ],
   },
   {
-    category: "Web & Mobile Automation",
-    icon: "🤖",
-    color: "#06b6d4",
-    items: ["Selenium WebDriver", "Python", "Appium", "Maestro"],
-  },
-  {
-    category: "API Testing & Automation",
-    icon: "🔗",
-    color: "#8b5cf6",
+    id: 'api-testing',
+    category: 'API Testing',
+    summary: 'REST API validation (HTTP methods, status codes, payloads, auth) and scripted checks.',
     items: [
-      "Postman",
-      "Python Requests",
-      "Pytest",
-      "Newman",
-      "API Assertions",
-      "API Regression Checks",
+      { name: 'Postman', level: 'Hands-On' },
+      { name: 'Newman', level: 'Hands-On' },
+      { name: 'Python Requests', level: 'Currently Learning' },
     ],
   },
   {
-    category: "AI Application Testing",
-    icon: "🧠",
-    color: "#10b981",
+    id: 'performance-testing',
+    category: 'Performance Testing',
+    summary: 'Load, stress, spike, and endurance testing to evaluate stability and responsiveness.',
     items: [
-      "Promptfoo (LLM & Prompt Eval)",
-      "Ragas (RAG Metrics)",
-      "DeepEval (LLM Unit Tests)",
-      "Chatbot & AI Agent Testing",
-      "Conversation Flow Validation",
-      "Hallucination & Relevancy Checks",
-      "Prompt Injection & Red-Teaming",
-      "MCP-based Application Testing",
+      { name: 'JMeter', level: 'Hands-On' },
+      { name: 'k6', level: 'Currently Learning' },
     ],
   },
   {
-    category: "CI/CD & DevOps",
-    icon: "🚀",
-    color: "#38bdf8",
+    id: 'monitoring',
+    category: 'Monitoring',
+    summary: 'Observing response time, throughput, and error-rate metrics during load runs.',
     items: [
-      "GitHub Actions",
-      "Docker",
-      "Kubernetes",
-      "Git & GitHub",
-      "Automated Test Workflows",
-      "Containerized Test Runners",
-      "Multi-Environment CI Gates",
+      { name: 'Grafana', level: 'Hands-On' },
+      { name: 'Prometheus', level: 'Hands-On' },
     ],
   },
   {
-    category: "Performance Testing",
-    icon: "⚡",
-    color: "#f59e0b",
-    items: ["Apache JMeter", "k6", "Prometheus", "Grafana"],
-  },
-  {
-    category: "Security Testing",
-    icon: "🛡️",
-    color: "#ef4444",
-    items: ["Burp Suite", "Nmap Fundamentals", "OWASP Top 10 Checks"],
-  },
-  {
-    category: "Programming & Databases",
-    icon: "💻",
-    color: "#0ea5e9",
-    items: ["Python", "JavaScript", "SQL", "MySQL", "Microsoft SQL Server", "MongoDB"],
-  },
-  {
-    category: "Dev Tools & Practices",
-    icon: "🛠️",
-    color: "#06b6d4",
+    id: 'web-automation',
+    category: 'Web Automation',
+    summary: 'Foundational browser automation scripting with Python, Selenium WebDriver, and Pytest.',
     items: [
-      "Jira",
-      "Chrome DevTools",
-      "VS Code",
-      "PyCharm",
-      "Agile & Scrum",
-      "LambdaTest",
+      { name: 'Python', level: 'Currently Learning' },
+      { name: 'Selenium', level: 'Currently Learning' },
+    ],
+  },
+  {
+    id: 'mobile-automation',
+    category: 'Mobile Automation',
+    summary: 'Foundational mobile UI test automation for Android and iOS workflows.',
+    items: [
+      { name: 'Appium', level: 'Currently Learning' },
+      { name: 'Maestro', level: 'Currently Learning' },
+    ],
+  },
+  {
+    id: 'ai-testing',
+    category: 'AI Testing',
+    summary: 'Evaluating AI chatbots, agents, MCP workflows, faithfulness, and hallucination checks.',
+    items: [
+      { name: 'Promptfoo', level: 'Currently Learning' },
+      { name: 'DeepEval', level: 'Currently Learning' },
+      { name: 'Ragas', level: 'Currently Learning' },
+    ],
+  },
+  {
+    id: 'security-testing',
+    category: 'Security Testing',
+    summary: 'Foundational exposure to HTTP traffic inspection and network discovery.',
+    items: [
+      { name: 'Burp Suite', level: 'Currently Learning' },
+      { name: 'Nmap', level: 'Currently Learning' },
+    ],
+  },
+  {
+    id: 'devops-cicd',
+    category: 'DevOps & CI/CD',
+    summary: 'Containerized test runners and automated GitHub Actions test workflows.',
+    items: [
+      { name: 'Docker', level: 'Currently Learning' },
+      { name: 'GitHub Actions', level: 'Currently Learning' },
     ],
   },
 ];
 
-export const experience = [
+export const experience: ExperienceItem[] = [
   {
-    role: "QA Intern",
-    company: "Home Ideas Technologies Private Limited",
-    period: "April 2026 – October 2026",
-    location: "Tiruppur, Tamil Nadu, India",
+    role: 'QA Intern (Paid Internship)',
+    company: 'Home Ideas Technologies Private Limited',
+    period: 'April 2026 – October 2026',
+    duration: '6 Months',
+    location: 'Tiruppur / Coimbatore, Tamil Nadu, India',
+    summary:
+      'Tested web, mobile, and AI-enabled applications in Agile/Scrum sprints—covering functional, compatibility, API, performance, and AI chatbot evaluation prior to release.',
     responsibilities: [
-      "Performed manual and automated testing of web and mobile applications across diverse devices and browsers.",
-      "Designed and executed 250+ comprehensive test cases covering positive, negative, boundary-value, and end-to-end scenarios.",
-      "Identified, documented, and retested critical UI, validation, navigation, file-upload, and workflow defects in Jira.",
-      "Conducted performance and stress testing using Apache JMeter and k6, monitoring thresholds with Grafana.",
-      "Validated cross-browser and cross-device compatibility across Chrome, Safari, Firefox, and Edge using LambdaTest.",
-      "Automated REST API tests using Postman, Newman, and Python Requests/Pytest suites.",
-      "Executed AI agent and LLM evaluation test suites using Promptfoo for adversarial prompt testing and Ragas/DeepEval for measuring faithfulness, hallucination rate, and context retrieval quality.",
-      "Integrated automated test runs into CI/CD workflows using GitHub Actions and containerized test runners using Docker with Kubernetes orchestration.",
-      "Maintained detailed test documentation, traceability matrices, and collaborated closely with developers to uphold high release standards.",
+      'Executed functional, regression, smoke, and field validation testing across web and mobile applications to verify core user workflows and release readiness.',
+      'Designed and maintained test cases covering positive, negative, boundary value, and end-to-end scenarios to expand requirement coverage across application modules.',
+      'Identified, documented, tracked, and retested software defects related to UI rendering, form validation, navigation, file uploads, and functional behavior with developers.',
+      'Validated cross-browser and cross-device compatibility using LambdaTest and BrowserStack across target environments.',
+      'Performed REST API testing using Postman (HTTP methods, status codes, request/response bodies, authentication) and explored API automation with Python Requests and Newman.',
+      'Evaluated application performance under varied user loads using Apache JMeter and k6, monitoring metrics with Grafana and Prometheus.',
+      'Tested AI chatbots and AI agents for response accuracy, conversational flow, tool execution, and error handling.',
+      'Documented test execution results, maintained defect reports in Jira, and participated in Agile/Scrum sprint ceremonies and defect triage.',
     ],
     tools: [
-      "Promptfoo",
-      "Ragas",
-      "DeepEval",
-      "GitHub Actions",
-      "Docker",
-      "Kubernetes",
-      "Selenium",
-      "Postman",
-      "JMeter",
-      "k6",
-      "LambdaTest",
-      "Appium",
-      "Python",
-      "Jira",
+      'Manual Testing',
+      'Jira',
+      'BrowserStack',
+      'LambdaTest',
+      'Postman',
+      'Newman',
+      'Apache JMeter',
+      'k6',
+      'Grafana',
+      'Prometheus',
+      'AI Chatbot Testing',
     ],
   },
 ];
 
-export const projects = [
+export const projects: ProjectItem[] = [
   {
-    title: "AI Agent & RAG Testing Framework",
-    category: "AI QA & LLM Evaluation",
-    icon: "🧠",
-    color: "#10b981",
-    description: "Comprehensive evaluation and quality assurance of LLM applications, conversational AI agents, and RAG pipelines using Promptfoo, Ragas, and DeepEval.",
-    objective: "Prevent hallucinations, guard against prompt injection vulnerabilities, and validate retrieval precision and answer faithfulness before production release.",
-    approach: "Designed Promptfoo test matrices to red-team prompts and benchmark response consistency. Implemented Ragas to measure Faithfulness, Answer Relevance, Context Precision, and Context Recall across RAG workflows, with DeepEval automated test assertions.",
-    tools: ["Promptfoo", "Ragas", "DeepEval", "Python", "Postman", "OpenAI/Anthropic APIs"],
-    status: "AI Testing Framework",
+    id: 'hit-furnish',
+    title: 'HIT Furnish',
+    subtitle: 'Mobile Application Testing',
+    category: 'Mobile QA & Multi-Device Testing',
+    role: 'QA Intern',
+    status: 'Internship Project',
+    isLearning: false,
+    description:
+      'Tested mobile application modules and business workflows manually to verify functional accuracy, UI behavior, and multi-device compatibility.',
+    technologies: ['Manual Testing', 'BrowserStack', 'LambdaTest', 'Mobile Devices', 'Jira'],
+    activities: [
+      'Tested mobile application modules and business workflows manually to verify functional accuracy and UI behavior.',
+      'Executed compatibility testing across physical mobile devices, BrowserStack, and LambdaTest to identify device-specific defects.',
+      'Logged reproducible defects and verified fixes across updated mobile builds.',
+    ],
+    reportPreview: {
+      scopeLabel: 'Mobile QA & Multi-Device Scope',
+      checklist: [
+        'Mobile module & business workflow validation',
+        'Physical device, BrowserStack & LambdaTest testing',
+        'UI rendering & field validation checks',
+        'Defect logging & fix re-verification',
+      ],
+      artifactNote: 'Internship project from Home Ideas Technologies Private Limited.',
+    },
   },
   {
-    title: "CI/CD Test Automation Pipeline",
-    category: "CI/CD & DevOps QA",
-    icon: "🚀",
-    color: "#38bdf8",
-    description: "End-to-end automated testing pipeline orchestrated with GitHub Actions, containerized with Docker, and scalable with Kubernetes.",
-    objective: "Automate continuous testing on every push and pull request, eliminating regressions and providing fast developer feedback loops.",
-    approach: "Built multi-stage GitHub Actions workflows executing linting, Pytest unit tests, and Newman API checks. Packaged test runners into optimized Docker images, and prepared Kubernetes pod configurations for scalable parallel test execution.",
-    tools: ["GitHub Actions", "Docker", "Kubernetes", "Python", "Newman", "Git"],
-    status: "CI/CD Automation Pipeline",
+    id: 'vigoe-ai',
+    title: 'Vigoe AI',
+    subtitle: 'Website & Performance Testing',
+    category: 'Web Functional & Performance QA',
+    role: 'QA Intern',
+    status: 'Internship Project',
+    isLearning: false,
+    description:
+      'Executed manual functional and UI testing across Vigoe website modules alongside JMeter load, stress, spike, and endurance scenarios monitored with Prometheus and Grafana.',
+    technologies: ['Apache JMeter', 'Prometheus', 'Grafana', 'Postman', 'Manual Testing'],
+    activities: [
+      'Executed manual functional and UI testing across website modules and end-to-end user journeys.',
+      'Designed and ran Load, Stress, Spike, and Endurance performance test scenarios in Apache JMeter under varied workload conditions.',
+      'Monitored and analyzed response time, throughput, and error-rate metrics using Prometheus and Grafana.',
+    ],
+    reportPreview: {
+      scopeLabel: 'Performance & Functional QA Scope',
+      checklist: [
+        'JMeter Load, Stress, Spike & Endurance test plans',
+        'Prometheus & Grafana response time, throughput & error-rate monitoring',
+        'End-to-end website UI & functional journey checks',
+        'REST API verification via Postman',
+      ],
+      artifactNote: 'Internship project from Home Ideas Technologies Private Limited.',
+    },
   },
   {
-    title: "API Testing & Automation Suite",
-    category: "API QA",
-    icon: "🔗",
-    color: "#8b5cf6",
-    description: "End-to-end API testing using Postman collections and automated regression checks using Python Requests and Newman integrated into GitHub Actions.",
-    objective: "Validate API endpoints for functional correctness, authentication, edge cases, response times, and payload schema integrity.",
-    approach: "Created modular Postman collections with pre-request scripts and test assertions; authored Python Requests and Pytest scripts; automated regression executions via Newman in CI/CD.",
-    tools: ["Postman", "Python Requests", "Pytest", "Newman", "GitHub Actions"],
-    status: "Automated API Test Suite",
+    id: 'hit-chronicle',
+    title: 'HIT Chronicle',
+    subtitle: 'Compatibility & Regression Testing',
+    category: 'Web Compatibility & Defect Lifecycle QA',
+    role: 'QA Intern',
+    status: 'Internship Project',
+    isLearning: false,
+    description:
+      'Performed functional, compatibility, and regression testing across HIT Chronicle website pages to ensure UI consistency, responsiveness, and navigation stability.',
+    technologies: ['Compatibility Testing', 'Regression Testing', 'LambdaTest', 'Chrome DevTools'],
+    activities: [
+      'Performed functional and regression test execution across website pages to verify UI consistency and navigation stability.',
+      'Checked responsive layouts and cross-browser rendering across desktop and mobile environments.',
+      'Documented defects and conducted post-fix retesting to confirm expected application behavior.',
+    ],
+    reportPreview: {
+      scopeLabel: 'Compatibility & Regression Scope',
+      checklist: [
+        'Cross-browser UI consistency & navigation checks',
+        'Responsive viewport & layout verification',
+        'Regression suite execution across updated pages',
+        'Defect lifecycle tracking & post-fix retesting',
+      ],
+      artifactNote: 'Internship project from Home Ideas Technologies Private Limited.',
+    },
   },
   {
-    title: "Cross-Browser & Cross-Device Compatibility",
-    category: "Compatibility QA",
-    icon: "🌍",
-    color: "#ef4444",
-    description: "Cross-browser and responsive device testing to ensure pixel-perfect visual fidelity and functional consistency across Chrome, Safari, Firefox, Edge, iOS, and Android.",
-    objective: "Ensure flawless user experience and responsive adaptability across all modern browser engines and mobile/tablet viewport sizes.",
-    approach: "Leveraged LambdaTest cloud device grid to run automated Selenium tests and manual exploratory sessions across 20+ OS and browser combinations.",
-    tools: ["LambdaTest", "Selenium", "Chrome DevTools", "Safari Web Inspector"],
-    status: "Cross-Browser Test Matrix",
+    id: 'hit-learn',
+    title: 'HIT Learn',
+    subtitle: 'Mobile Application Testing',
+    category: 'Mobile QA & Compatibility Testing',
+    role: 'QA Intern',
+    status: 'Internship Project',
+    isLearning: false,
+    description:
+      'Performed manual functional and cross-device compatibility testing for the HIT Learn mobile application across physical devices, BrowserStack, and LambdaTest.',
+    technologies: ['Manual Testing', 'BrowserStack', 'LambdaTest', 'Mobile QA'],
+    activities: [
+      'Performed manual functional testing across mobile navigation flows, UI elements, and core user workflows.',
+      'Conducted cross-device and operating system compatibility testing across physical mobile devices, BrowserStack, and LambdaTest.',
+      'Reported issues with reproduction steps and verified fixes before release.',
+    ],
+    reportPreview: {
+      scopeLabel: 'Mobile QA & Compatibility Scope',
+      checklist: [
+        'Mobile navigation flows & core learning workflows',
+        'Cross-OS testing on physical devices, BrowserStack & LambdaTest',
+        'UI element alignment & boundary checks',
+        'Defect verification & regression testing',
+      ],
+      artifactNote: 'Internship project from Home Ideas Technologies Private Limited.',
+    },
   },
   {
-    title: "Performance & Stress Testing",
-    category: "Performance QA",
-    icon: "⚡",
-    color: "#f59e0b",
-    description: "Load, stress, and endurance testing of web applications to identify latency bottlenecks, server saturation points, and error rates under concurrent load.",
-    objective: "Establish performance baselines, verify response time SLAs (<200ms), and prevent server crashes under spike traffic.",
-    approach: "Scripted realistic user journeys using Apache JMeter and k6; simulated concurrent traffic curves; monitored system health via Prometheus and Grafana dashboards.",
-    tools: ["Apache JMeter", "k6", "Prometheus", "Grafana", "Docker"],
-    status: "Performance Engineering Study",
+    id: 'hit-pro',
+    title: 'HIT Pro',
+    subtitle: 'Mobile Application Testing',
+    category: 'Scenario Validation & Retesting',
+    role: 'QA Intern',
+    status: 'Internship Project',
+    isLearning: false,
+    description:
+      'Validated mobile functionality, navigation, and user workflows for HIT Pro through structured positive and negative test scenarios and verification retesting.',
+    technologies: ['Manual Testing', 'Positive & Negative Scenarios', 'Mobile QA', 'Jira'],
+    activities: [
+      'Validated mobile functionality, navigation, and user workflows through structured positive and negative test scenarios.',
+      'Logged defects with clear reproduction evidence and performed verification retesting following developer fixes.',
+    ],
+    reportPreview: {
+      scopeLabel: 'Scenario Validation & Retesting Scope',
+      checklist: [
+        'Structured positive & negative test scenarios',
+        'Mobile navigation & workflow validation',
+        'Defect logging & post-fix verification retesting',
+      ],
+      artifactNote: 'Internship project from Home Ideas Technologies Private Limited.',
+    },
   },
   {
-    title: "Web & Mobile Functional Testing",
-    category: "Manual & Automation QA",
-    icon: "📱",
-    color: "#06b6d4",
-    description: "Rigorous functional and exploratory testing of web and mobile applications covering positive, negative, boundary-value, and edge-case journeys.",
-    objective: "Ensure high software quality, intuitive usability, and zero regression defects prior to client delivery.",
-    approach: "Authored detailed test scenarios, executed exploratory test charters, validated input fields, file uploads, and mobile gesture interactions using Appium and Maestro.",
-    tools: ["Appium", "Maestro", "Selenium", "Jira", "Android Studio"],
-    status: "Functional QA Project",
+    id: 'ai-chatbot-testing',
+    title: 'AI Chatbot Testing Framework',
+    subtitle: 'Promptfoo & LLM Evaluation',
+    category: 'AI QA · Learning Project',
+    role: 'QA Automation Learner',
+    status: 'Learning Project (In Progress)',
+    isLearning: true,
+    description:
+      'Ongoing hands-on learning project building structured LLM & chatbot evaluation workflows using Promptfoo, DeepEval, and Ragas.',
+    technologies: ['Promptfoo', 'DeepEval', 'Ragas', 'Python'],
+    activities: [
+      'Learning to structure YAML-based prompt test suites and assertion rules in Promptfoo.',
+      'Exploring RAG and LLM evaluation concepts including faithfulness, relevance, and hallucination checks.',
+      'Practicing repeatable evaluation workflows for conversational AI and chatbot outputs.',
+    ],
+    reportPreview: {
+      scopeLabel: 'Learning Roadmap & Practice Scope',
+      checklist: [
+        'Prompt regression test cases with expected output assertions',
+        'Adversarial & edge-case prompt testing practice',
+        'Exploring Ragas & DeepEval evaluation metrics',
+      ],
+      artifactNote: 'In-progress learning project — actively developing test suites.',
+    },
+  },
+  {
+    id: 'api-automation-testing',
+    title: 'API Automation Testing',
+    subtitle: 'Python Requests, Postman & Newman',
+    category: 'API Automation · Learning Project',
+    role: 'QA Automation Learner',
+    status: 'Learning Project (In Progress)',
+    isLearning: true,
+    description:
+      'Practice project expanding internship Postman and Newman API testing experience into automated Python Requests and Pytest scripts.',
+    technologies: ['Python Requests', 'Pytest', 'Postman', 'Newman'],
+    activities: [
+      'Structuring reusable Postman collections with environment variables and response assertions.',
+      'Running automated CLI collection checks with Newman for repeatable API verification.',
+      'Learning to write Python Requests & Pytest scripts for status codes, schema checks, and negative cases.',
+    ],
+    reportPreview: {
+      scopeLabel: 'API Automation Practice Scope',
+      checklist: [
+        'GET/POST/PUT/DELETE status & JSON payload assertions',
+        'Negative & boundary input test cases',
+        'Newman CLI report generation & Python Requests practice',
+      ],
+      artifactNote: 'In-progress learning project expanding Postman/Newman work into Python.',
+    },
+  },
+  {
+    id: 'docker-qa-automation',
+    title: 'Docker-Based QA Automation',
+    subtitle: 'Selenium & API Testing in Containers',
+    category: 'Automation & CI/CD · Learning Project',
+    role: 'QA Automation Learner',
+    status: 'Learning Project (In Progress)',
+    isLearning: true,
+    description:
+      'Learning project focused on packaging Python Selenium and API test scripts inside Docker containers and automating runs with GitHub Actions.',
+    technologies: ['Docker', 'Python', 'Selenium', 'GitHub Actions'],
+    activities: [
+      'Practicing UI test scripts with Python and Selenium WebDriver.',
+      'Learning Dockerfile configuration to run browser and API tests in consistent environments.',
+      'Exploring GitHub Actions workflow files to automate test execution on repository updates.',
+    ],
+    reportPreview: {
+      scopeLabel: 'Containerized QA Practice Scope',
+      checklist: [
+        'Python + Selenium headless browser test setup',
+        'Dockerized test runner environment configuration',
+        'GitHub Actions workflow trigger practice',
+      ],
+      artifactNote: 'In-progress learning project — building reproducible CI test runners.',
+    },
+  },
+];
+
+export const featuredGitHubRepos: GitHubRepoItem[] = [
+  {
+    name: 'portfolio',
+    description:
+      'Personal QA Engineering portfolio built with React, TypeScript, and Tailwind CSS, deployed via GitHub Actions to GitHub Pages.',
+    language: 'TypeScript',
+    htmlUrl: 'https://github.com/vijaye21/portfolio',
+    topics: ['React', 'TypeScript', 'Tailwind CSS', 'GitHub Pages'],
+  },
+  {
+    name: 'jmeter',
+    description:
+      'Performance testing practice repository for Apache JMeter scripts, test notes, and load-testing experiments.',
+    language: 'JMeter / Practice',
+    htmlUrl: 'https://github.com/vijaye21/jmeter',
+    topics: ['Apache JMeter', 'Performance Testing'],
+  },
+  {
+    name: 'Building-simple-game-with-gemini-model',
+    description:
+      'Interactive web game experiment exploring Gemini AI model integration with HTML and JavaScript.',
+    language: 'HTML / JavaScript',
+    htmlUrl: 'https://github.com/vijaye21/Building-simple-game-with-gemini-model',
+    topics: ['Gemini', 'HTML', 'JavaScript'],
+  },
+  {
+    name: 'Weatherapp',
+    description:
+      'JavaScript web application fetching and displaying live weather data—useful for practicing UI and API validation.',
+    language: 'JavaScript',
+    htmlUrl: 'https://github.com/vijaye21/Weatherapp',
+    topics: ['JavaScript', 'API Integration'],
+  },
+  {
+    name: 'practiceportfolio',
+    description:
+      'Early QA Automation Engineer portfolio draft built with semantic HTML, CSS, and vanilla JavaScript.',
+    language: 'HTML / CSS',
+    htmlUrl: 'https://github.com/vijaye21/practiceportfolio',
+    topics: ['HTML', 'CSS', 'JavaScript'],
+  },
+];
+
+export const certifications: CertificationItem[] = [
+  {
+    title: 'Software Testing',
+    issuer: 'University of Leeds',
+    platform: 'Coursera',
+    completionDate: '',
+    credentialUrl: '',
+  },
+  {
+    title: 'Python Selenium',
+    issuer: 'Packt',
+    platform: 'Coursera',
+    completionDate: '',
+    credentialUrl: '',
+  },
+  {
+    title: 'Postman and Newman',
+    issuer: 'Packt',
+    platform: 'Coursera',
+    completionDate: '',
+    credentialUrl: '',
+  },
+  {
+    title: 'Master JMeter on Live Apps for Performance Testing',
+    issuer: 'Packt',
+    platform: 'Coursera',
+    completionDate: '',
+    credentialUrl: '',
+  },
+  {
+    title: 'Prompt Engineering',
+    issuer: 'Vanderbilt University',
+    platform: 'Coursera',
+    completionDate: '',
+    credentialUrl: '',
+  },
+  {
+    title: 'Burp Suite',
+    issuer: 'Packt',
+    platform: 'Coursera',
+    completionDate: '',
+    credentialUrl: '',
+  },
+  {
+    title: 'JavaScript',
+    issuer: 'Meta',
+    platform: 'Coursera',
+    completionDate: '',
+    credentialUrl: '',
+  },
+  {
+    title: 'Git and GitHub',
+    issuer: 'Packt',
+    platform: 'Coursera',
+    completionDate: '',
+    credentialUrl: '',
+  },
+  {
+    title: 'Jira',
+    issuer: 'Coursera Project Network',
+    platform: 'Coursera',
+    completionDate: '',
+    credentialUrl: '',
+  },
+];
+
+export const currentLearningTracks = [
+  {
+    topic: 'AI Application & LLM Evaluation',
+    tools: 'Promptfoo, DeepEval, Ragas',
+    focus: 'Structured prompt assertions, chatbot quality checks, and RAG evaluation metrics.',
+  },
+  {
+    topic: 'Web & Mobile Test Automation',
+    tools: 'Python, Selenium, Pytest, Appium, Maestro',
+    focus: 'Automating browser regressions and cross-platform mobile user journeys.',
+  },
+  {
+    topic: 'Containerized QA & CI/CD',
+    tools: 'Docker, GitHub Actions, Python Requests',
+    focus: 'Packaging test suites in Docker and automating API/UI checks on every commit.',
   },
 ];
 
 export const testingWorkflow = [
   {
     id: 1,
-    stage: "Requirements Analysis",
-    icon: "📋",
-    color: "#0ea5e9",
+    stage: 'Requirement Analysis',
     description:
-      "Review and analyze user stories, functional requirements, and acceptance criteria. Identify edge cases, AI guardrail needs, and testable conditions early in the development lifecycle.",
+      'Review user stories, acceptance criteria, and edge cases early to clarify expected behavior and test scope.',
   },
   {
     id: 2,
-    stage: "Test Planning",
-    icon: "🗺️",
-    color: "#06b6d4",
+    stage: 'Test Planning & Design',
     description:
-      "Define testing scope, strategy, entrance/exit criteria, CI/CD pipeline integration points, tools (Selenium, Postman, Promptfoo, Ragas), and test environments.",
+      'Design positive, negative, boundary-value, compatibility, and API test scenarios aligned with release priorities.',
   },
   {
     id: 3,
-    stage: "Test Case Design",
-    icon: "✍️",
-    color: "#8b5cf6",
+    stage: 'Execution & API/Load Checks',
     description:
-      "Design structured positive, negative, boundary-value, API, and AI evaluation test matrices. Ensure complete requirement traceability and risk-based prioritization.",
+      'Execute manual test cases, run Postman/Newman API collections, and evaluate performance with JMeter, Grafana, and Prometheus.',
   },
   {
     id: 4,
-    stage: "Test Execution & Automation",
-    icon: "▶️",
-    color: "#f59e0b",
+    stage: 'Defect Reporting & Triage',
     description:
-      "Execute manual exploratory charters, run automated Selenium/Appium suites, trigger Newman API collections, and run Promptfoo/Ragas AI test evaluations.",
+      'Log clear, reproducible defects in Jira with steps, environment details, and screenshots so engineers can resolve issues quickly.',
   },
   {
     id: 5,
-    stage: "Defect Tracking & Triage",
-    icon: "🐛",
-    color: "#ef4444",
+    stage: 'Regression & Sign-Off',
     description:
-      "Log actionable, reproducible defect reports in Jira complete with severity, steps to reproduce, network logs, and screenshots. Collaborate with engineers for quick triage.",
-  },
-  {
-    id: 6,
-    stage: "CI/CD & Regression Verification",
-    icon: "🚀",
-    color: "#38bdf8",
-    description:
-      "Execute automated regression test suites within GitHub Actions workflows across Docker containers, verifying that bug fixes introduce zero side-effects.",
-  },
-  {
-    id: 7,
-    stage: "Performance & Security Checks",
-    icon: "⚡",
-    color: "#10b981",
-    description:
-      "Perform load testing with JMeter and k6, monitor response times in Grafana, and perform OWASP Top 10 and prompt injection security evaluations.",
-  },
-  {
-    id: 8,
-    stage: "Sign-Off & Release Validation",
-    icon: "✅",
-    color: "#0ea5e9",
-    description:
-      "Conduct final smoke testing, cross-browser verification on LambdaTest, ensure all release criteria are met, and issue the QA sign-off for production deployment.",
+      'Retest resolved defects, verify cross-browser/device compatibility, and validate build readiness for release.',
   },
 ];
 
-export const certifications = [
+export const education: EducationItem[] = [
   {
-    title: "Software Testing",
-    issuer: "University of Leeds",
-    platform: "Coursera",
-    icon: "🎓",
-    color: "#0ea5e9",
-    verifyUrl: "",
+    degree: 'Bachelor of Engineering (B.E.) in Computer Science',
+    institution: 'Dr. N.G.P. Institute of Technology',
+    period: 'September 2021 – April 2025',
+    grade: 'CGPA: 7.29 / 10',
+    level: 'undergraduate',
   },
   {
-    title: "Python Selenium",
-    issuer: "Packt",
-    platform: "Coursera",
-    icon: "🐍",
-    color: "#06b6d4",
-    verifyUrl: "",
+    degree: 'Higher Secondary (12th Grade)',
+    institution: 'Sri Hayakgrevar Vidhyalaya Matric. Hr. Sec. School',
+    period: 'March 2019 – May 2021',
+    grade: '90.2% (May 2021)',
+    level: 'hsc',
   },
   {
-    title: "JavaScript",
-    issuer: "Meta",
-    platform: "Coursera",
-    icon: "⚡",
-    color: "#8b5cf6",
-    verifyUrl: "",
-  },
-  {
-    title: "Prompt Engineering & AI Evaluation",
-    issuer: "Vanderbilt University",
-    platform: "Coursera",
-    icon: "🧠",
-    color: "#10b981",
-    verifyUrl: "",
-  },
-];
-
-export const education = [
-  {
-    degree: "Bachelor of Engineering — Computer Science & Engineering",
-    institution: "Dr. N.G.P. Institute of Technology",
-    period: "September 2021 – April 2025",
-    grade: "CGPA: 7.29 / 10",
-    level: "undergraduate",
-    icon: "🎓",
-  },
-  {
-    degree: "Higher Secondary Certificate (HSC)",
-    institution: "State Board of Tamil Nadu",
-    period: "2019 – 2021",
-    grade: "Completed",
-    level: "hsc",
-    icon: "📚",
-  },
-  {
-    degree: "Secondary School Certificate (SSLC)",
-    institution: "State Board of Tamil Nadu",
-    period: "2018 – 2019",
-    grade: "Completed",
-    level: "sslc",
-    icon: "🏫",
+    degree: 'Secondary (10th Grade)',
+    institution: 'Sri Hayakgrevar Vidhyalaya Matric. Hr. Sec. School',
+    period: 'Completed March 2019',
+    grade: '88.4% (Mar 2019)',
+    level: 'sslc',
   },
 ];

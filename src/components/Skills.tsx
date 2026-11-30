@@ -1,247 +1,222 @@
 import { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Sparkles } from 'lucide-react';
-import { skills } from '../data/portfolioData';
-import { SectionHeader } from './About';
+import { motion } from 'framer-motion';
+import {
+  ClipboardCheck,
+  Globe,
+  Smartphone,
+  Webhook,
+  Gauge,
+  Activity,
+  Shield,
+  Bot,
+  Container,
+  Search,
+  CheckCircle2,
+  BookOpen,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { skillCategories, type SkillLevel } from '../data/portfolioData';
+import SectionHeader from './SectionHeader';
 
-const SPECIAL_TOOLS = new Set([
-  'Promptfoo (LLM & Prompt Eval)',
-  'Ragas (RAG Metrics)',
-  'DeepEval (LLM Unit Tests)',
-  'GitHub Actions',
-  'Docker',
-  'Kubernetes',
-]);
+const categoryIcons: Record<string, LucideIcon> = {
+  'manual-testing': ClipboardCheck,
+  'web-automation': Globe,
+  'mobile-automation': Smartphone,
+  'api-testing': Webhook,
+  'performance-testing': Gauge,
+  monitoring: Activity,
+  'security-testing': Shield,
+  'ai-testing': Bot,
+  'devops-cicd': Container,
+};
+
+type FilterMode = 'All' | SkillLevel;
 
 export default function Skills() {
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedFilter, setSelectedFilter] = useState('All');
+  const [filter, setFilter] = useState<FilterMode>('All');
+  const [query, setQuery] = useState('');
 
-  const filterTabs = ['All', 'AI Testing', 'CI/CD & DevOps', 'Web & Mobile Automation', 'API Testing & Automation', 'Performance Testing'];
-
-  const filteredSkills = useMemo(() => {
-    return skills.filter((group) => {
-      // Category filter
-      const matchesFilter =
-        selectedFilter === 'All' ||
-        group.category.toLowerCase().includes(selectedFilter.toLowerCase()) ||
-        (selectedFilter === 'AI Testing' && group.category.includes('AI')) ||
-        (selectedFilter === 'CI/CD & DevOps' && group.category.includes('CI/CD'));
-
-      // Search query
-      const q = searchQuery.toLowerCase().trim();
-      const matchesSearch =
-        !q ||
-        group.category.toLowerCase().includes(q) ||
-        group.items.some((item) => item.toLowerCase().includes(q));
-
-      return matchesFilter && matchesSearch;
-    });
-  }, [selectedFilter, searchQuery]);
-
-  const handleToggle = (category: string) => {
-    setActiveCategory(activeCategory === category ? null : category);
-  };
+  const filteredCategories = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return skillCategories
+      .map((cat) => {
+        const filteredItems = cat.items.filter((item) => {
+          const matchesLevel = filter === 'All' || item.level === filter;
+          const matchesQuery =
+            !q ||
+            item.name.toLowerCase().includes(q) ||
+            cat.category.toLowerCase().includes(q);
+          return matchesLevel && matchesQuery;
+        });
+        return { ...cat, items: filteredItems };
+      })
+      .filter((cat) => cat.items.length > 0);
+  }, [filter, query]);
 
   return (
     <section
       id="skills"
-      className="section-padding relative"
-      style={{
-        background:
-          'radial-gradient(ellipse 80% 40% at 50% 50%, rgba(14,165,233,0.04) 0%, transparent 70%), #020817',
-      }}
+      className="section-padding border-t border-slate-900/80 bg-[#040914]"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <SectionHeader
           label="// technical skills"
           title={
             <>
-              Tools of the <span className="gradient-text">Quality Trade</span>
+              QA Engineering &amp; <span className="accent-text">Automation Stack</span>
             </>
           }
-          subtitle="A comprehensive toolkit for ensuring software reliability across web, mobile, API, AI domains, and modern CI/CD infrastructure."
+          subtitle="Organized by discipline, clearly distinguishing hands-on internship tools from technologies I am actively learning."
         />
 
-        {/* Filter & Search Toolbar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
-          {/* Quick Category Tabs */}
-          <div className="flex flex-wrap items-center justify-center gap-1.5 p-1 rounded-xl glass-card w-full md:w-auto">
-            {filterTabs.map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setSelectedFilter(tab)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer ${
-                  selectedFilter === tab
-                    ? 'bg-sky-500/20 text-sky-400 border border-sky-400/40'
-                    : 'text-slate-400 hover:text-white hover:bg-white/5'
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
-          </div>
-
-          {/* Search Bar */}
-          <div className="relative w-full md:w-72">
-            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
-            <input
-              type="text"
-              placeholder="Search tools (e.g. Promptfoo, Docker)..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 bg-white/5 border border-white/10 rounded-xl text-xs text-white placeholder-slate-500 outline-none focus:border-sky-400/50 transition-all font-mono"
-            />
-          </div>
-        </div>
-
-        {/* Skills Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-          {filteredSkills.map((skillGroup, i) => (
-            <motion.div
-              key={skillGroup.category}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-              onClick={() => handleToggle(skillGroup.category)}
-              className={`glass-card p-5 cursor-pointer transition-all duration-300 hover:scale-[1.02] group relative overflow-hidden ${
-                activeCategory === skillGroup.category
-                  ? 'border-sky-400/50 bg-sky-400/10 shadow-lg shadow-sky-500/10'
-                  : 'hover:border-sky-400/30'
-              }`}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => e.key === 'Enter' && handleToggle(skillGroup.category)}
-              aria-expanded={activeCategory === skillGroup.category}
-            >
-              {/* Card Header */}
-              <div className="flex items-start gap-3 mb-4">
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0 transition-transform group-hover:scale-110"
-                  style={{ background: `${skillGroup.color}15` }}
+        {/* Filter Controls + Legend */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+          <div className="flex flex-wrap items-center gap-2">
+            {(['All', 'Hands-On', 'Currently Learning'] as FilterMode[]).map((tab) => {
+              const active = filter === tab;
+              return (
+                <button
+                  key={tab}
+                  onClick={() => setFilter(tab)}
+                  className={`px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-colors cursor-pointer border ${
+                    active
+                      ? 'bg-sky-500/15 text-sky-300 border-sky-400/40'
+                      : 'bg-[#0B1324] text-slate-400 border-slate-800 hover:text-white hover:border-slate-700'
+                  }`}
                 >
-                  {skillGroup.icon}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h3 className="font-semibold text-white text-sm leading-snug font-outfit">
-                    {skillGroup.category}
-                  </h3>
-                  <p className="text-slate-500 text-xs mt-0.5">{skillGroup.items.length} tools</p>
-                </div>
-              </div>
+                  {tab === 'All' ? 'All Skills (9 Categories)' : tab}
+                </button>
+              );
+            })}
+          </div>
 
-              {/* Items preview */}
-              <div className="flex flex-wrap gap-1.5 mb-3">
-                {skillGroup.items
-                  .slice(0, activeCategory === skillGroup.category ? undefined : 3)
-                  .map((item) => {
-                    const isSpecial = SPECIAL_TOOLS.has(item);
-                    return (
-                      <span
-                        key={item}
-                        className={`skill-tag text-xs ${
-                          isSpecial ? 'border-emerald-400/40 text-emerald-300 bg-emerald-500/10 font-bold' : ''
-                        }`}
-                        style={{
-                          borderColor: isSpecial ? undefined : `${skillGroup.color}30`,
-                          color: isSpecial ? undefined : `${skillGroup.color}dd`,
-                        }}
-                      >
-                        {isSpecial && <Sparkles size={10} className="text-emerald-400 inline" />}
-                        {item}
-                      </span>
-                    );
-                  })}
-                {activeCategory !== skillGroup.category && skillGroup.items.length > 3 && (
-                  <span className="skill-tag text-xs text-slate-500 border-slate-700">
-                    +{skillGroup.items.length - 3} more
-                  </span>
-                )}
-              </div>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            {/* Proficiency Legend */}
+            <div className="flex items-center gap-4 text-xs font-mono text-slate-400">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 size={13} className="text-emerald-400" />
+                Hands-On
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <BookOpen size={13} className="text-amber-400" />
+                Currently Learning
+              </span>
+            </div>
 
-              {/* Expand / Collapse text indicator */}
-              <div className="flex items-center gap-1.5 text-xs font-mono" style={{ color: skillGroup.color + 'aa' }}>
-                <span className="text-[10px]">
-                  {activeCategory === skillGroup.category ? '[-] collapse tools' : '[+] expand all'}
-                </span>
-              </div>
-
-              {/* Bottom accent bar */}
-              <div
-                className="absolute bottom-0 left-0 right-0 h-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
-                style={{ background: `linear-gradient(90deg, ${skillGroup.color}, transparent)` }}
+            {/* Search */}
+            <div className="relative w-full sm:w-60">
+              <Search
+                size={14}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
+                aria-hidden="true"
               />
-            </motion.div>
-          ))}
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Filter skills (e.g. JMeter)..."
+                aria-label="Filter technical skills"
+                className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#0B1324] border border-slate-800 text-xs font-mono text-white placeholder-slate-500 focus:border-sky-400/60 outline-none"
+              />
+            </div>
+          </div>
         </div>
 
-        {/* Empty state when search produces no results */}
-        {filteredSkills.length === 0 && (
-          <div className="text-center py-12 glass-card rounded-2xl">
-            <p className="text-slate-400 text-sm font-mono">No matching skills found for "{searchQuery}".</p>
+        {/* Categories Grid */}
+        {filteredCategories.length > 0 ? (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filteredCategories.map((group, idx) => {
+              const Icon = categoryIcons[group.id] || ClipboardCheck;
+              const hasHandsOn = group.items.some((i) => i.level === 'Hands-On');
+              const hasLearning = group.items.some((i) => i.level === 'Currently Learning');
+              const groupBadge =
+                hasHandsOn && hasLearning
+                  ? 'Hands-On + Learning'
+                  : hasHandsOn
+                    ? 'Hands-On'
+                    : 'Currently Learning';
+
+              return (
+                <motion.article
+                  key={group.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.35, delay: idx * 0.04 }}
+                  className="surface-card p-5 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-3 mb-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-400/20 flex items-center justify-center text-sky-400 flex-shrink-0">
+                          <Icon size={19} />
+                        </div>
+                        <div>
+                          <h3 className="font-display font-bold text-white text-base">
+                            {group.category}
+                          </h3>
+                          <span
+                            className={`text-[11px] font-mono ${
+                              groupBadge === 'Currently Learning'
+                                ? 'text-amber-300'
+                                : 'text-emerald-300'
+                            }`}
+                          >
+                            {groupBadge}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <p className="text-xs text-slate-400 leading-relaxed mb-4">
+                      {group.summary}
+                    </p>
+                  </div>
+
+                  {/* Skill Badges */}
+                  <div className="flex flex-wrap gap-2 pt-3 border-t border-slate-800/70">
+                    {group.items.map((item) => {
+                      const isHandsOn = item.level === 'Hands-On';
+                      return (
+                        <span
+                          key={item.name}
+                          title={`${item.name} — ${item.level}`}
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono border ${
+                            isHandsOn
+                              ? 'bg-sky-500/10 border-sky-400/30 text-sky-200'
+                              : 'bg-amber-500/10 border-amber-400/25 text-amber-200'
+                          }`}
+                        >
+                          {isHandsOn ? (
+                            <CheckCircle2 size={12} className="text-emerald-400 flex-shrink-0" />
+                          ) : (
+                            <BookOpen size={12} className="text-amber-400 flex-shrink-0" />
+                          )}
+                          <span>{item.name}</span>
+                        </span>
+                      );
+                    })}
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="surface-card p-10 text-center">
+            <p className="text-slate-400 text-sm font-mono mb-3">
+              No skills matched &ldquo;{query}&rdquo; under the {filter} filter.
+            </p>
             <button
               onClick={() => {
-                setSearchQuery('');
-                setSelectedFilter('All');
+                setFilter('All');
+                setQuery('');
               }}
-              className="mt-3 text-xs text-sky-400 underline font-mono cursor-pointer"
+              className="text-xs font-mono text-sky-400 hover:underline cursor-pointer"
             >
               Reset filters
             </button>
           </div>
         )}
-
-        {/* Expanded full list view */}
-        <AnimatePresence>
-          {activeCategory && (
-            <motion.div
-              key="expanded"
-              initial={{ opacity: 0, height: 0, marginTop: 0 }}
-              animate={{ opacity: 1, height: 'auto', marginTop: 24 }}
-              exit={{ opacity: 0, height: 0, marginTop: 0 }}
-              transition={{ duration: 0.3 }}
-              className="overflow-hidden"
-            >
-              {(() => {
-                const group = skills.find((s) => s.category === activeCategory);
-                if (!group) return null;
-                return (
-                  <div className="glass-card p-6 border-sky-400/30">
-                    <h3 className="font-outfit font-bold text-white mb-4 flex items-center gap-2">
-                      <span className="text-xl">{group.icon}</span>
-                      {group.category}
-                      <span className="text-slate-400 font-normal text-xs font-mono">— complete inventory</span>
-                    </h3>
-                    <div className="flex flex-wrap gap-2">
-                      {group.items.map((item) => {
-                        const isSpecial = SPECIAL_TOOLS.has(item);
-                        return (
-                          <span
-                            key={item}
-                            className={`skill-tag text-xs ${
-                              isSpecial
-                                ? 'border-emerald-400/50 text-emerald-300 bg-emerald-500/15 font-semibold shadow-sm'
-                                : ''
-                            }`}
-                            style={{
-                              borderColor: isSpecial ? undefined : `${group.color}35`,
-                              color: isSpecial ? undefined : group.color + 'dd',
-                            }}
-                          >
-                            {isSpecial && <Sparkles size={11} className="text-emerald-400 inline" />}
-                            {item}
-                          </span>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })()}
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
     </section>
   );
