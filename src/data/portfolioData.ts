@@ -544,6 +544,20 @@ export const certifications: CertificationItem[] = [
     completionDate: '',
     credentialUrl: '',
   },
+  {
+    title: 'Docker',
+    issuer: 'Google',
+    platform: 'Coursera',
+    completionDate: '',
+    credentialUrl: '',
+  },
+  {
+    title: 'GitHub Actions',
+    issuer: 'Duke University',
+    platform: 'Coursera',
+    completionDate: '',
+    credentialUrl: '',
+  },
 ];
 
 export const currentLearningTracks = [
